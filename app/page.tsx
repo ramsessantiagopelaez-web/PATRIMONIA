@@ -167,8 +167,9 @@ export default function Home() {
       <section className="hero">
         <div>
           <span className="eyebrow">Generador de propuestas patrimoniales</span>
-          <h1>De cotización técnica a una propuesta que el cliente entiende.</h1>
-          <p>Carga la ilustración de SoluciónLine, confirma los datos y genera un Patrimonia Report con identidad Santiago Consultores.</p>
+          <h1>Patrimonia Intelligence</h1>
+          <p className="hero-subtitle">Motor de análisis y diseño patrimonial</p>
+          <p>Carga la ilustración de SoluciónLine, valida la información y genera análisis patrimoniales con identidad Santiago Consultores.</p>
         </div>
         <div className="hero-metric">
           <small>Escenario vigente</small>
