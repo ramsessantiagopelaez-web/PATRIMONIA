@@ -48,6 +48,13 @@ export default function Home() {
     [goal, udi, inflation, copy.term],
   );
   const reportId = `PTR-${copy.code}-2026-${String(goal).slice(0, 5)}`;
+  const supportedSegubeca = goal === 30000 || goal === 50000;
+  const reportUrl = product === "imagina"
+    ? "/deliverables/Patrimonia_Report_Imagina_Ser.pdf"
+    : supportedSegubeca ? `/deliverables/Patrimonia_Report_Segubeca_${goal}_UDI.pdf` : "";
+  const advisorUrl = product === "imagina"
+    ? "/deliverables/Advisor_Notes_Imagina_Ser.pdf"
+    : supportedSegubeca ? `/deliverables/Advisor_Notes_Segubeca_${goal}_UDI.pdf` : "";
 
   function changeProduct(next: Product) {
     setProduct(next);
@@ -148,12 +155,15 @@ export default function Home() {
             <div><dt>Inflación</dt><dd>{inflation.toFixed(1)}%</dd></div>
           </dl>
           <div className="report-code"><small>Identificador</small><strong>{reportId}</strong></div>
-          {ready ? <button className="download" onClick={() => window.print()}>Imprimir / Guardar propuesta PDF</button> : <div className="pending">Completa la validación para habilitar el entregable</div>}
+          {ready && reportUrl ? <div className="deliverables">
+            <a className="download" href={reportUrl} download>Descargar Patrimonia Report</a>
+            <a className="download advisor" href={advisorUrl} download>Descargar Advisor Notes</a>
+          </div> : ready ? <div className="pending warning">Esta meta requiere generar una plantilla validada antes de descargar.</div> : <div className="pending">Completa la validación para habilitar los dos entregables</div>}
         </aside>
       </section>
 
       <section className={`report-preview ${ready ? "visible" : ""}`}>
-        <div><span className="eyebrow">Entregable preparado</span><h2>Patrimonia Report · {client}</h2><p>La propuesta está lista para impresión o guardado como PDF. Los valores oficiales permanecen denominados en UDI.</p></div>
+        <div><span className="eyebrow">Paquete preparado</span><h2>Patrimonia Report + Advisor Notes</h2><p>Dos PDF independientes: propuesta para el cliente y guía privada para el asesor.</p></div>
         <div className="report-kpis"><article><small>Aportación anual</small><strong>{money(initialPremium)}</strong></article><article><small>{copy.goalLabel}</small><strong>{money(projectedGoal)}</strong></article><article><small>Horizonte</small><strong>{copy.term} años</strong></article></div>
       </section>
     </main>
