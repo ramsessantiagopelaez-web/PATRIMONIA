@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 
-type Product = "segubeca" | "imagina";
+type Product = "segubeca" | "imagina" | "orvi" | "vidaMujer";
 
 const productCopy = {
   segubeca: {
@@ -18,6 +18,20 @@ const productCopy = {
     goalLabel: "Protección base",
     term: 13,
     code: "IMS",
+  },
+  orvi: {
+    name: "ORVI 99 10 UDIS",
+    purpose: "Protección vitalicia y formación de valor en efectivo",
+    goalLabel: "Protección base",
+    term: 10,
+    code: "ORV",
+  },
+  vidaMujer: {
+    name: "Vida Mujer",
+    purpose: "Protección integral para la mujer y beneficio de supervivencia",
+    goalLabel: "Suma asegurada básica",
+    term: 20,
+    code: "VMJ",
   },
 };
 
@@ -39,6 +53,8 @@ export default function Home() {
   const [inflation, setInflation] = useState(4.5);
   const [age, setAge] = useState(6);
   const [ready, setReady] = useState(false);
+  const [reading, setReading] = useState(false);
+  const [detected, setDetected] = useState("");
 
   const copy = productCopy[product];
   const initialPremium = premium * udi;
@@ -51,10 +67,67 @@ export default function Home() {
   const supportedSegubeca = goal === 30000 || goal === 50000;
   const reportUrl = product === "imagina"
     ? "/deliverables/Patrimonia_Report_Imagina_Ser.pdf"
-    : supportedSegubeca ? `/deliverables/Patrimonia_Report_Segubeca_${goal}_UDI.pdf` : "";
+    : product === "segubeca" && supportedSegubeca ? `/deliverables/Patrimonia_Report_Segubeca_${goal}_UDI.pdf` : "";
   const advisorUrl = product === "imagina"
     ? "/deliverables/Advisor_Notes_Imagina_Ser.pdf"
-    : supportedSegubeca ? `/deliverables/Advisor_Notes_Segubeca_${goal}_UDI.pdf` : "";
+    : product === "segubeca" && supportedSegubeca ? `/deliverables/Advisor_Notes_Segubeca_${goal}_UDI.pdf` : "";
+
+  function numberAfter(text: string, pattern: RegExp) {
+    const match = text.match(pattern);
+    return match ? Number(match[1].replace(/,/g, "")) : 0;
+  }
+
+  async function readQuotation(file?: File) {
+    if (!file) return;
+    setFileName(file.name); setReady(false); setReading(true); setDetected("");
+    try {
+      const pdfjs = await import("pdfjs-dist/legacy/build/pdf.mjs");
+      pdfjs.GlobalWorkerOptions.workerSrc = new URL("pdfjs-dist/legacy/build/pdf.worker.min.mjs", import.meta.url).toString();
+      const pdf = await pdfjs.getDocument({ data: await file.arrayBuffer() }).promise;
+      let text = "";
+      for (let pageNumber = 1; pageNumber <= pdf.numPages; pageNumber++) {
+        const content = await (await pdf.getPage(pageNumber)).getTextContent();
+        text += " " + content.items.map((item) => "str" in item ? item.str : "").join(" ");
+      }
+      const normalized = text.replace(/\s+/g, " ");
+      const next: Product = /VIDA\s+MUJER/i.test(normalized) ? "vidaMujer" : /ORVI\s*99/i.test(normalized) ? "orvi" : /SEGUBECA/i.test(normalized) ? "segubeca" : /IMAGINA/i.test(normalized) ? "imagina" : product;
+      const holder = normalized.match(/Titular\s+(.+?)\s+\d{2}\/\d{2}\/\d{4}\s+\d{1,3}\s+(?:Masculino|Femenino)/i);
+      const holderAge = normalized.match(/Titular\s+.+?\s+\d{2}\/\d{2}\/\d{4}\s+(\d{1,3})\s+(?:Masculino|Femenino)/i);
+      const totalPremium = numberAfter(normalized, /Prima Total Anual\s+([\d,.]+)/i);
+      const base = next === "vidaMujer" ? numberAfter(normalized, /VIDA MUJER \(VIDA MUJER\)\s+\d+ años\s+([\d,]+)/i) : next === "orvi" ? numberAfter(normalized, /ORVI 99 10 UDIS \(ORVI 99 10 UDIS\)\s+\d+ años\s+([\d,]+)/i) : 0;
+      setProduct(next); if (holder) setClient(holder[1].trim()); if (holderAge) setAge(Number(holderAge[1]));
+      if (totalPremium) setPremium(totalPremium); if (base) setGoal(base); setContractor("");
+      setDetected(`${productCopy[next].name} · ${pdf.numPages} páginas · datos extraídos para revisión`);
+    } catch {
+      setDetected("No fue posible leer todos los campos. Revisa los datos manualmente antes de generar.");
+    } finally { setReading(false); }
+  }
+
+  async function generatePdf(kind: "report" | "advisor") {
+    const { jsPDF } = await import("jspdf");
+    const doc = new jsPDF({ unit: "pt", format: "letter" });
+    const navy = "#071827", blue = "#138FC1", muted = "#536D80";
+    doc.setFillColor(navy); doc.rect(0, 0, 612, kind === "report" ? 160 : 92, "F");
+    doc.setFillColor(blue); doc.rect(0, 0, 10, 792, "F"); doc.setTextColor("#FFFFFF");
+    doc.setFont("helvetica", "bold"); doc.setFontSize(kind === "report" ? 22 : 18); doc.text(kind === "report" ? "PATRIMONIA REPORT" : "ADVISOR NOTES", 42, kind === "report" ? 72 : 58);
+    doc.setFontSize(10); doc.setFont("helvetica", "normal"); doc.text("SOSC | Patrimonia · Santiago Consultores", 42, kind === "report" ? 96 : 76);
+    doc.setTextColor(navy); doc.setFont("helvetica", "bold"); doc.setFontSize(18); doc.text(client || "Cliente", 42, 205);
+    doc.setFontSize(11); doc.setFont("helvetica", "normal"); doc.setTextColor(muted); doc.text(`${copy.name} · Edad ${age} · Horizonte ${copy.term} años`, 42, 226);
+    const lines = kind === "report" ? [
+      ["Prima anual", `${premium.toLocaleString("es-MX")} UDI · ${money(initialPremium)}`],
+      [copy.goalLabel, `${goal.toLocaleString("es-MX")} UDI · ${money(initialGoal)}`],
+      ["Valor proyectado", `${money(projectedGoal)} con inflación ilustrativa de ${inflation.toFixed(1)}%`],
+      ["Lectura", copy.purpose],
+    ] : [
+      ["Enfoque", "Presentar primero la necesidad patrimonial, después protección, aportación y cierre."],
+      ["Datos clave", `Prima ${premium.toLocaleString("es-MX")} UDI; protección ${goal.toLocaleString("es-MX")} UDI; plazo ${copy.term} años.`],
+      ["Validación", "Confirmar coberturas, renovaciones, exclusiones y valores garantizados contra la cotización oficial."],
+      ["Cierre", "¿Le hace sentido confirmar una aportación sostenible y avanzar con la solicitud?"],
+    ];
+    let y = 280; for (const [label, value] of lines) { doc.setTextColor(navy); doc.setFont("helvetica", "bold"); doc.setFontSize(10); doc.text(label.toUpperCase(), 42, y); doc.setFont("helvetica", "normal"); doc.setFontSize(9); doc.setTextColor(muted); const wrapped = doc.splitTextToSize(value, 500); doc.text(wrapped, 42, y + 18); y += 70; }
+    doc.setDrawColor("#DCE5EC"); doc.line(42, 744, 570, 744); doc.setFontSize(7); doc.text(`UDI ${udi.toFixed(6)} · Supuesto de inflación ${inflation.toFixed(1)}% · Validación humana requerida`, 42, 763);
+    doc.save(`${kind === "report" ? "Patrimonia_Report" : "Advisor_Notes"}_${client.replace(/\s+/g,"_") || copy.code}.pdf`);
+  }
 
   function changeProduct(next: Product) {
     setProduct(next);
@@ -65,12 +138,16 @@ export default function Home() {
       setGoal(50000);
       setPremium(4987.32);
       setAge(6);
-    } else {
+    } else if (next === "imagina") {
       setClient("Patricia Ayala Méndez");
       setContractor("");
       setGoal(113498);
       setPremium(11238);
       setAge(52);
+    } else if (next === "orvi") {
+      setClient(""); setContractor(""); setGoal(572487); setPremium(21093.70); setAge(30);
+    } else {
+      setClient(""); setContractor(""); setGoal(45000); setPremium(3446.88); setAge(42);
     }
   }
 
@@ -115,16 +192,18 @@ export default function Home() {
           <div className="panel-heading"><div><span className="eyebrow">Paso 1 de 4</span><h2>Prepara el caso</h2></div><span className="confidence">Validación humana requerida</span></div>
 
           <label className={`dropzone ${fileName ? "uploaded" : ""}`}>
-            <input type="file" accept="application/pdf" onChange={(e) => { setFileName(e.target.files?.[0]?.name || ""); setReady(false); }} />
+            <input type="file" accept="application/pdf" onChange={(e) => readQuotation(e.target.files?.[0])} />
             <span className="upload-icon">↑</span>
-            <div><strong>{fileName || "Carga la cotización de SoluciónLine"}</strong><small>{fileName ? "Archivo listo para validación" : "PDF · máximo 20 MB"}</small></div>
+            <div><strong>{reading ? "Leyendo cotización…" : fileName || "Carga la cotización de SoluciónLine"}</strong><small>{detected || (fileName ? "Archivo listo para validación" : "PDF · máximo 20 MB")}</small></div>
             <b>{fileName ? "Cambiar" : "Seleccionar"}</b>
           </label>
 
           <div className="section-label">Producto detectado o seleccionado</div>
-          <div className="product-switch">
+          <div className="product-switch four">
             <button className={product === "segubeca" ? "selected" : ""} onClick={() => changeProduct("segubeca")}><span>EDU</span><div><strong>Segubeca 18</strong><small>Educación</small></div></button>
             <button className={product === "imagina" ? "selected" : ""} onClick={() => changeProduct("imagina")}><span>65</span><div><strong>Imagina Ser 65</strong><small>Retiro</small></div></button>
+            <button className={product === "orvi" ? "selected" : ""} onClick={() => changeProduct("orvi")}><span>99</span><div><strong>ORVI 99 10</strong><small>Vida y ahorro</small></div></button>
+            <button className={product === "vidaMujer" ? "selected" : ""} onClick={() => changeProduct("vidaMujer")}><span>VM</span><div><strong>Vida Mujer</strong><small>Protección integral</small></div></button>
           </div>
 
           <div className="form-grid">
@@ -158,7 +237,7 @@ export default function Home() {
           {ready && reportUrl ? <div className="deliverables">
             <a className="download" href={reportUrl} download>Descargar Patrimonia Report</a>
             <a className="download advisor" href={advisorUrl} download>Descargar Advisor Notes</a>
-          </div> : ready ? <div className="pending warning">Esta meta requiere generar una plantilla validada antes de descargar.</div> : <div className="pending">Completa la validación para habilitar los dos entregables</div>}
+          </div> : ready ? <div className="deliverables"><button className="download" onClick={() => generatePdf("report")}>Descargar Patrimonia Report</button><button className="download advisor" onClick={() => generatePdf("advisor")}>Descargar Advisor Notes</button></div> : <div className="pending">Completa la validación para habilitar los dos entregables</div>}
         </aside>
       </section>
 
