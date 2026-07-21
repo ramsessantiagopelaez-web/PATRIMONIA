@@ -1,8 +1,9 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { parseQuotationText, type QuotationCurrency, type QuotationFamily } from "../lib/quotationParser";
 
-type Product = "segubeca" | "imagina" | "orvi" | "vidaMujer";
+type Product = QuotationFamily;
 
 const productCopy = {
   segubeca: {
@@ -33,6 +34,20 @@ const productCopy = {
     term: 20,
     code: "VMJ",
   },
+  medical: {
+    name: "Alfa Medical",
+    purpose: "Protección financiera ante accidentes y enfermedades",
+    goalLabel: "Suma asegurada",
+    term: 1,
+    code: "MED",
+  },
+  other: {
+    name: "Plan detectado",
+    purpose: "Análisis patrimonial de la cotización cargada",
+    goalLabel: "Suma asegurada",
+    term: 1,
+    code: "GEN",
+  },
 };
 
 const money = (value: number) =>
@@ -55,27 +70,29 @@ export default function Home() {
   const [ready, setReady] = useState(false);
   const [reading, setReading] = useState(false);
   const [detected, setDetected] = useState("");
+  const [planName, setPlanName] = useState("");
+  const [term, setTerm] = useState(12);
+  const [currency, setCurrency] = useState<QuotationCurrency>("UDI");
 
-  const copy = productCopy[product];
-  const initialPremium = premium * udi;
-  const initialGoal = goal * udi;
+  const baseCopy = productCopy[product];
+  const copy = { ...baseCopy, name: planName || baseCopy.name, term: term || baseCopy.term };
+  const conversion = currency === "UDI" ? udi : 1;
+  const initialPremium = premium * conversion;
+  const initialGoal = goal * conversion;
   const projectedGoal = useMemo(
-    () => goal * udi * Math.pow(1 + inflation / 100, copy.term),
-    [goal, udi, inflation, copy.term],
+    () => goal * conversion * Math.pow(1 + inflation / 100, copy.term),
+    [goal, conversion, inflation, copy.term],
   );
   const reportId = `PTR-${copy.code}-2026-${String(goal).slice(0, 5)}`;
   const supportedSegubeca = goal === 30000 || goal === 50000;
-  const reportUrl = product === "imagina"
+  const exactImaginaTemplate = !fileName && product === "imagina" && client === "Patricia Ayala Méndez" && goal === 113498;
+  const exactSegubecaTemplate = !fileName && product === "segubeca" && client === "Rafael Tiempo Jiménez" && supportedSegubeca;
+  const reportUrl = exactImaginaTemplate
     ? "/deliverables/Patrimonia_Report_Imagina_Ser.pdf"
-    : product === "segubeca" && supportedSegubeca ? `/deliverables/Patrimonia_Report_Segubeca_${goal}_UDI.pdf` : "";
-  const advisorUrl = product === "imagina"
+    : exactSegubecaTemplate ? `/deliverables/Patrimonia_Report_Segubeca_${goal}_UDI.pdf` : "";
+  const advisorUrl = exactImaginaTemplate
     ? "/deliverables/Advisor_Notes_Imagina_Ser.pdf"
-    : product === "segubeca" && supportedSegubeca ? `/deliverables/Advisor_Notes_Segubeca_${goal}_UDI.pdf` : "";
-
-  function numberAfter(text: string, pattern: RegExp) {
-    const match = text.match(pattern);
-    return match ? Number(match[1].replace(/,/g, "")) : 0;
-  }
+    : exactSegubecaTemplate ? `/deliverables/Advisor_Notes_Segubeca_${goal}_UDI.pdf` : "";
 
   async function readQuotation(file?: File) {
     if (!file) return;
@@ -89,15 +106,10 @@ export default function Home() {
         const content = await (await pdf.getPage(pageNumber)).getTextContent();
         text += " " + content.items.map((item) => "str" in item ? item.str : "").join(" ");
       }
-      const normalized = text.replace(/\s+/g, " ");
-      const next: Product = /VIDA\s+MUJER/i.test(normalized) ? "vidaMujer" : /ORVI\s*99/i.test(normalized) ? "orvi" : /SEGUBECA/i.test(normalized) ? "segubeca" : /IMAGINA/i.test(normalized) ? "imagina" : product;
-      const holder = normalized.match(/Titular\s+(.+?)\s+\d{2}\/\d{2}\/\d{4}\s+\d{1,3}\s+(?:Masculino|Femenino)/i);
-      const holderAge = normalized.match(/Titular\s+.+?\s+\d{2}\/\d{2}\/\d{4}\s+(\d{1,3})\s+(?:Masculino|Femenino)/i);
-      const totalPremium = numberAfter(normalized, /Prima Total Anual\s+([\d,.]+)/i);
-      const base = next === "vidaMujer" ? numberAfter(normalized, /VIDA MUJER \(VIDA MUJER\)\s+\d+ años\s+([\d,]+)/i) : next === "orvi" ? numberAfter(normalized, /ORVI 99 10 UDIS \(ORVI 99 10 UDIS\)\s+\d+ años\s+([\d,]+)/i) : 0;
-      setProduct(next); if (holder) setClient(holder[1].trim()); if (holderAge) setAge(Number(holderAge[1]));
-      if (totalPremium) setPremium(totalPremium); if (base) setGoal(base); setContractor("");
-      setDetected(`${productCopy[next].name} · ${pdf.numPages} páginas · datos extraídos para revisión`);
+      const parsed = parseQuotationText(text);
+      setProduct(parsed.family); setPlanName(parsed.planName); setTerm(parsed.term || 1); setCurrency(parsed.currency);
+      setClient(parsed.client); setContractor(parsed.contractor); setAge(parsed.age); setPremium(parsed.premium); setGoal(parsed.goal);
+      setDetected(parsed.missing.length ? `${parsed.planName} · Revisa: ${parsed.missing.join(", ")}` : `${parsed.planName} · ${pdf.numPages} páginas · extracción completa`);
     } catch {
       setDetected("No fue posible leer todos los campos. Revisa los datos manualmente antes de generar.");
     } finally { setReading(false); }
@@ -114,23 +126,24 @@ export default function Home() {
     doc.setTextColor(navy); doc.setFont("helvetica", "bold"); doc.setFontSize(18); doc.text(client || "Cliente", 42, 205);
     doc.setFontSize(11); doc.setFont("helvetica", "normal"); doc.setTextColor(muted); doc.text(`${copy.name} · Edad ${age} · Horizonte ${copy.term} años`, 42, 226);
     const lines = kind === "report" ? [
-      ["Prima anual", `${premium.toLocaleString("es-MX")} UDI · ${money(initialPremium)}`],
-      [copy.goalLabel, `${goal.toLocaleString("es-MX")} UDI · ${money(initialGoal)}`],
+      ["Prima anual", currency === "UDI" ? `${premium.toLocaleString("es-MX")} UDI · ${money(initialPremium)}` : money(premium)],
+      [copy.goalLabel, currency === "UDI" ? `${goal.toLocaleString("es-MX")} UDI · ${money(initialGoal)}` : money(goal)],
       ["Valor proyectado", `${money(projectedGoal)} con inflación ilustrativa de ${inflation.toFixed(1)}%`],
       ["Lectura", copy.purpose],
     ] : [
       ["Enfoque", "Presentar primero la necesidad patrimonial, después protección, aportación y cierre."],
-      ["Datos clave", `Prima ${premium.toLocaleString("es-MX")} UDI; protección ${goal.toLocaleString("es-MX")} UDI; plazo ${copy.term} años.`],
+      ["Datos clave", `Prima ${currency === "UDI" ? premium.toLocaleString("es-MX") + " UDI" : money(premium)}; protección ${currency === "UDI" ? goal.toLocaleString("es-MX") + " UDI" : money(goal)}; plazo ${copy.term} años.`],
       ["Validación", "Confirmar coberturas, renovaciones, exclusiones y valores garantizados contra la cotización oficial."],
       ["Cierre", "¿Le hace sentido confirmar una aportación sostenible y avanzar con la solicitud?"],
     ];
     let y = 280; for (const [label, value] of lines) { doc.setTextColor(navy); doc.setFont("helvetica", "bold"); doc.setFontSize(10); doc.text(label.toUpperCase(), 42, y); doc.setFont("helvetica", "normal"); doc.setFontSize(9); doc.setTextColor(muted); const wrapped = doc.splitTextToSize(value, 500); doc.text(wrapped, 42, y + 18); y += 70; }
-    doc.setDrawColor("#DCE5EC"); doc.line(42, 744, 570, 744); doc.setFontSize(7); doc.text(`UDI ${udi.toFixed(6)} · Supuesto de inflación ${inflation.toFixed(1)}% · Validación humana requerida`, 42, 763);
+    doc.setDrawColor("#DCE5EC"); doc.line(42, 744, 570, 744); doc.setFontSize(7); doc.text(`${currency === "UDI" ? `UDI ${udi.toFixed(6)} · ` : "Valores expresados en MXN · "}Supuesto de inflación ${inflation.toFixed(1)}% · Validación humana requerida`, 42, 763);
     doc.save(`${kind === "report" ? "Patrimonia_Report" : "Advisor_Notes"}_${client.replace(/\s+/g,"_") || copy.code}.pdf`);
   }
 
   function changeProduct(next: Product) {
     setProduct(next);
+    setPlanName(""); setCurrency(next === "medical" ? "MXN" : "UDI"); setTerm(productCopy[next].term);
     setReady(false);
     if (next === "segubeca") {
       setClient("Rafael Tiempo Jiménez");
@@ -146,8 +159,10 @@ export default function Home() {
       setAge(52);
     } else if (next === "orvi") {
       setClient(""); setContractor(""); setGoal(572487); setPremium(21093.70); setAge(30);
-    } else {
+    } else if (next === "vidaMujer") {
       setClient(""); setContractor(""); setGoal(45000); setPremium(3446.88); setAge(42);
+    } else {
+      setClient(""); setContractor(""); setGoal(0); setPremium(0); setAge(0);
     }
   }
 
@@ -205,6 +220,7 @@ export default function Home() {
             <button className={product === "imagina" ? "selected" : ""} onClick={() => changeProduct("imagina")}><span>65</span><div><strong>Imagina Ser 65</strong><small>Retiro</small></div></button>
             <button className={product === "orvi" ? "selected" : ""} onClick={() => changeProduct("orvi")}><span>99</span><div><strong>ORVI 99 10</strong><small>Vida y ahorro</small></div></button>
             <button className={product === "vidaMujer" ? "selected" : ""} onClick={() => changeProduct("vidaMujer")}><span>VM</span><div><strong>Vida Mujer</strong><small>Protección integral</small></div></button>
+            <button className={product === "medical" ? "selected" : ""} onClick={() => changeProduct("medical")}><span>AM</span><div><strong>Alfa Medical</strong><small>Gastos médicos</small></div></button>
           </div>
 
           <div className="form-grid">
@@ -212,9 +228,9 @@ export default function Home() {
             <label>Contratante<input value={contractor} onChange={(e) => setContractor(e.target.value)} placeholder="No aplica" /></label>
             <label>Edad inicial<input type="number" value={age} onChange={(e) => setAge(Number(e.target.value))} /></label>
             <label>Plazo proyectado<input type="number" value={copy.term} readOnly /><em>años</em></label>
-            <label>{copy.goalLabel} en UDI<input type="number" value={goal} onChange={(e) => setGoal(Number(e.target.value))} /></label>
-            <label>Prima total anual en UDI<input type="number" step="0.01" value={premium} onChange={(e) => setPremium(Number(e.target.value))} /></label>
-            <label>Valor actual de la UDI<input type="number" step="0.000001" value={udi} onChange={(e) => setUdi(Number(e.target.value))} /></label>
+            <label>{copy.goalLabel} en {currency}<input type="number" value={goal} onChange={(e) => setGoal(Number(e.target.value))} /></label>
+            <label>Prima total anual en {currency}<input type="number" step="0.01" value={premium} onChange={(e) => setPremium(Number(e.target.value))} /></label>
+            <label>Valor actual de la UDI<input type="number" step="0.000001" value={udi} disabled={currency === "MXN"} onChange={(e) => setUdi(Number(e.target.value))} /></label>
             <label>Inflación anual<input type="number" step="0.1" value={inflation} onChange={(e) => setInflation(Number(e.target.value))} /><em>%</em></label>
           </div>
 
