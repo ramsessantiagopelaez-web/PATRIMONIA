@@ -4,6 +4,11 @@ import { parseQuotationText } from "../lib/quotationParser.ts";
 
 const cases = [
   {
+    name: "Objetivo Vida",
+    text: "Comportamiento general del seguro Objetivo Vida Contratante: Asegurado: Nanci Moreira Ramos Nanci Moreira Ramos Fecha de nacimiento: Edad: Fumador: Sexo:23/07/1968 58 años NO Femenino Generalidades del seguro Producto: Objetivo Vida Forma de pago: Anual Suma Asegurada: 100,000 Prima básica anual: 4,294 Prima adicional anual: 1,586 Prima total anual: 5,880 OBJETIVO VIDA OBJETIVO VIDA 100,000 4,29442 años Resumen de Meta Meta: Retiro Año Meta: 10 Ahorro Meta: 1,000 Periodo de pago de primas: 42 años Moneda: UDI Intereses Ganados (3.46%) 1 58 $5,880 $0 $2,984 $146 $1,656 $100,000 $102,984",
+    expected: { family: "objetivoVida", planName: "Objetivo Vida", client: "Nanci Moreira Ramos", contractor: "Nanci Moreira Ramos", age: 58, term: 42, goal: 100000, premium: 5880, currency: "UDI", savingsGoal: 1000, goalYear: 10, objectiveName: "Retiro", interestRate: 3.46, deathBenefitType: "creciente" },
+  },
+  {
     name: "Segubeca variable",
     text: "ESTUDIO DE VIDA INDIVIDUAL GENERAR ESTUDIO SEGUBECA 18 Titular VALENTINA NAZARIO No 14/02/2018 8 8 Femenino No Contratante ALEJANDRO NAZARIO No 06/03/1998 28 26 Masculino No Cobertura Asegurada SEGUBECA 18 (SEGUBECA 18) 10 años 30,000 3,385.92 Prima Total Anual 3,744.33",
     expected: { family: "segubeca", client: "VALENTINA NAZARIO", contractor: "ALEJANDRO NAZARIO", age: 8, term: 10, goal: 30000, premium: 3744.33, currency: "UDI" },

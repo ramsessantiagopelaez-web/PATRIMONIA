@@ -34,6 +34,13 @@ const productCopy = {
     term: 20,
     code: "VMJ",
   },
+  objetivoVida: {
+    name: "Objetivo Vida",
+    purpose: "Protección vitalicia y fondo flexible para alcanzar metas personales",
+    goalLabel: "Suma asegurada",
+    term: 42,
+    code: "OBV",
+  },
   medical: {
     name: "Alfa Medical",
     purpose: "Protección financiera ante accidentes y enfermedades",
@@ -73,6 +80,11 @@ export default function Home() {
   const [planName, setPlanName] = useState("");
   const [term, setTerm] = useState(12);
   const [currency, setCurrency] = useState<QuotationCurrency>("UDI");
+  const [savingsGoal, setSavingsGoal] = useState(0);
+  const [goalYear, setGoalYear] = useState(0);
+  const [objectiveName, setObjectiveName] = useState("");
+  const [interestRate, setInterestRate] = useState(0);
+  const [deathBenefitType, setDeathBenefitType] = useState<"creciente" | "nivelado" | "">("");
 
   const baseCopy = productCopy[product];
   const copy = { ...baseCopy, name: planName || baseCopy.name, term: term || baseCopy.term };
@@ -109,6 +121,8 @@ export default function Home() {
       const parsed = parseQuotationText(text);
       setProduct(parsed.family); setPlanName(parsed.planName); setTerm(parsed.term || 1); setCurrency(parsed.currency);
       setClient(parsed.client); setContractor(parsed.contractor); setAge(parsed.age); setPremium(parsed.premium); setGoal(parsed.goal);
+      setSavingsGoal(parsed.savingsGoal); setGoalYear(parsed.goalYear); setObjectiveName(parsed.objectiveName);
+      setInterestRate(parsed.interestRate); setDeathBenefitType(parsed.deathBenefitType);
       setDetected(parsed.missing.length ? `${parsed.planName} · Revisa: ${parsed.missing.join(", ")}` : `${parsed.planName} · ${pdf.numPages} páginas · extracción completa`);
     } catch {
       setDetected("No fue posible leer todos los campos. Revisa los datos manualmente antes de generar.");
@@ -125,14 +139,20 @@ export default function Home() {
     doc.setFontSize(10); doc.setFont("helvetica", "normal"); doc.text("SOSC | Patrimonia · Santiago Consultores", 42, kind === "report" ? 96 : 76);
     doc.setTextColor(navy); doc.setFont("helvetica", "bold"); doc.setFontSize(18); doc.text(client || "Cliente", 42, 205);
     doc.setFontSize(11); doc.setFont("helvetica", "normal"); doc.setTextColor(muted); doc.text(`${copy.name} · Edad ${age} · Horizonte ${copy.term} años`, 42, 226);
-    const lines = kind === "report" ? [
+    const objectiveLines = [
+      ["Aportación objetivo anual", `${premium.toLocaleString("es-MX")} UDI · ${money(initialPremium)}`],
+      ["Protección por fallecimiento", `${goal.toLocaleString("es-MX")} UDI · ${money(initialGoal)}`],
+      ["Meta programada", `${objectiveName || "Meta personal"} · ${savingsGoal.toLocaleString("es-MX")} UDI en el año ${goalYear || "por confirmar"}`],
+      ["Estructura", `Beneficio ${deathBenefitType || "por confirmar"}${interestRate ? ` · tasa ilustrativa ${interestRate.toFixed(2)}% no garantizada` : ""}`],
+    ];
+    const lines = kind === "report" ? (product === "objetivoVida" ? objectiveLines : [
       ["Prima anual", currency === "UDI" ? `${premium.toLocaleString("es-MX")} UDI · ${money(initialPremium)}` : money(premium)],
       [copy.goalLabel, currency === "UDI" ? `${goal.toLocaleString("es-MX")} UDI · ${money(initialGoal)}` : money(goal)],
       ["Valor proyectado", `${money(projectedGoal)} con inflación ilustrativa de ${inflation.toFixed(1)}%`],
       ["Lectura", copy.purpose],
-    ] : [
+    ]) : [
       ["Enfoque", "Presentar primero la necesidad patrimonial, después protección, aportación y cierre."],
-      ["Datos clave", `Prima ${currency === "UDI" ? premium.toLocaleString("es-MX") + " UDI" : money(premium)}; protección ${currency === "UDI" ? goal.toLocaleString("es-MX") + " UDI" : money(goal)}; plazo ${copy.term} años.`],
+      ["Datos clave", product === "objetivoVida" ? `Aportación ${premium.toLocaleString("es-MX")} UDI; protección ${goal.toLocaleString("es-MX")} UDI; meta ${objectiveName || "personal"} en año ${goalYear || "por confirmar"}.` : `Prima ${currency === "UDI" ? premium.toLocaleString("es-MX") + " UDI" : money(premium)}; protección ${currency === "UDI" ? goal.toLocaleString("es-MX") + " UDI" : money(goal)}; plazo ${copy.term} años.`],
       ["Validación", "Confirmar coberturas, renovaciones, exclusiones y valores garantizados contra la cotización oficial."],
       ["Cierre", "¿Le hace sentido confirmar una aportación sostenible y avanzar con la solicitud?"],
     ];
@@ -145,6 +165,7 @@ export default function Home() {
     setProduct(next);
     setPlanName(""); setCurrency(next === "medical" ? "MXN" : "UDI"); setTerm(productCopy[next].term);
     setReady(false);
+    setSavingsGoal(0); setGoalYear(0); setObjectiveName(""); setInterestRate(0); setDeathBenefitType("");
     if (next === "segubeca") {
       setClient("Rafael Tiempo Jiménez");
       setContractor("Sócrates Miguel Tiempo Calderón");
@@ -161,6 +182,9 @@ export default function Home() {
       setClient(""); setContractor(""); setGoal(572487); setPremium(21093.70); setAge(30);
     } else if (next === "vidaMujer") {
       setClient(""); setContractor(""); setGoal(45000); setPremium(3446.88); setAge(42);
+    } else if (next === "objetivoVida") {
+      setClient("Nanci Moreira Ramos"); setContractor("Nanci Moreira Ramos"); setGoal(100000); setPremium(5880); setAge(58);
+      setSavingsGoal(1000); setGoalYear(10); setObjectiveName("Retiro"); setInterestRate(3.46); setDeathBenefitType("creciente");
     } else {
       setClient(""); setContractor(""); setGoal(0); setPremium(0); setAge(0);
     }
@@ -220,6 +244,7 @@ export default function Home() {
             <button className={product === "imagina" ? "selected" : ""} onClick={() => changeProduct("imagina")}><span>65</span><div><strong>Imagina Ser 65</strong><small>Retiro</small></div></button>
             <button className={product === "orvi" ? "selected" : ""} onClick={() => changeProduct("orvi")}><span>99</span><div><strong>ORVI 99 10</strong><small>Vida y ahorro</small></div></button>
             <button className={product === "vidaMujer" ? "selected" : ""} onClick={() => changeProduct("vidaMujer")}><span>VM</span><div><strong>Vida Mujer</strong><small>Protección integral</small></div></button>
+            <button className={product === "objetivoVida" ? "selected" : ""} onClick={() => changeProduct("objetivoVida")}><span>OV</span><div><strong>Objetivo Vida</strong><small>Metas flexibles</small></div></button>
             <button className={product === "medical" ? "selected" : ""} onClick={() => changeProduct("medical")}><span>AM</span><div><strong>Alfa Medical</strong><small>Gastos médicos</small></div></button>
           </div>
 
@@ -232,6 +257,10 @@ export default function Home() {
             <label>Prima total anual en {currency}<input type="number" step="0.01" value={premium} onChange={(e) => setPremium(Number(e.target.value))} /></label>
             <label>Valor actual de la UDI<input type="number" step="0.000001" value={udi} disabled={currency === "MXN"} onChange={(e) => setUdi(Number(e.target.value))} /></label>
             <label>Inflación anual<input type="number" step="0.1" value={inflation} onChange={(e) => setInflation(Number(e.target.value))} /><em>%</em></label>
+            {product === "objetivoVida" && <label>Meta seleccionada<input value={objectiveName} onChange={(e) => setObjectiveName(e.target.value)} placeholder="Retiro, casa, negocio…" /></label>}
+            {product === "objetivoVida" && <label>Año de la meta<input type="number" value={goalYear} onChange={(e) => setGoalYear(Number(e.target.value))} /><em>año póliza</em></label>}
+            {product === "objetivoVida" && <label>Ahorro meta en {currency}<input type="number" value={savingsGoal} onChange={(e) => setSavingsGoal(Number(e.target.value))} /></label>}
+            {product === "objetivoVida" && <label>Beneficio por fallecimiento<select value={deathBenefitType} onChange={(e) => setDeathBenefitType(e.target.value as "creciente" | "nivelado" | "")}><option value="">Por confirmar</option><option value="creciente">Creciente: suma asegurada + fondo</option><option value="nivelado">Nivelado: incluye el fondo</option></select></label>}
           </div>
 
           <div className="action-row">
@@ -247,7 +276,7 @@ export default function Home() {
           <dl>
             <div><dt>Aportación inicial</dt><dd>{money(initialPremium)}</dd></div>
             <div><dt>{copy.goalLabel} inicial</dt><dd>{money(initialGoal)}</dd></div>
-            <div><dt>Valor proyectado</dt><dd>{money(projectedGoal)}</dd></div>
+            <div><dt>{product === "objetivoVida" ? "Meta programada" : "Valor proyectado"}</dt><dd>{product === "objetivoVida" ? `${savingsGoal.toLocaleString("es-MX")} ${currency} · año ${goalYear || "—"}` : money(projectedGoal)}</dd></div>
             <div><dt>Inflación</dt><dd>{inflation.toFixed(1)}%</dd></div>
           </dl>
           <div className="report-code"><small>Identificador</small><strong>{reportId}</strong></div>
@@ -260,7 +289,7 @@ export default function Home() {
 
       <section className={`report-preview ${ready ? "visible" : ""}`}>
         <div><span className="eyebrow">Paquete preparado</span><h2>Patrimonia Report + Advisor Notes</h2><p>Dos PDF independientes: propuesta para el cliente y guía privada para el asesor.</p></div>
-        <div className="report-kpis"><article><small>Aportación anual</small><strong>{money(initialPremium)}</strong></article><article><small>{copy.goalLabel}</small><strong>{money(projectedGoal)}</strong></article><article><small>Horizonte</small><strong>{copy.term} años</strong></article></div>
+        <div className="report-kpis"><article><small>Aportación anual</small><strong>{money(initialPremium)}</strong></article><article><small>{copy.goalLabel}</small><strong>{product === "objetivoVida" ? money(initialGoal) : money(projectedGoal)}</strong></article><article><small>{product === "objetivoVida" ? "Meta" : "Horizonte"}</small><strong>{product === "objetivoVida" ? `Año ${goalYear || "—"}` : `${copy.term} años`}</strong></article></div>
       </section>
     </main>
   );

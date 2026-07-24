@@ -18,6 +18,7 @@ test("renders the Patrimonia quotation workspace", async () => {
   assert.match(html, /Carga la cotización de SoluciónLine/);
   assert.match(html, /ORVI 99 10/);
   assert.match(html, /Vida Mujer/);
+  assert.match(html, /Objetivo Vida/);
   assert.match(html, /Patrimonia Report \+ Advisor Notes/);
   assert.doesNotMatch(html, /codex-preview/);
 });
