@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { access } from "node:fs/promises";
 import test from "node:test";
 
 async function render() {
@@ -21,4 +22,6 @@ test("renders the Patrimonia quotation workspace", async () => {
   assert.match(html, /Objetivo Vida/);
   assert.match(html, /Patrimonia Report \+ Advisor Notes/);
   assert.doesNotMatch(html, /codex-preview/);
+  await access(new URL("../public/deliverables/Patrimonia_Report_Objetivo_Vida_Nanci_Moreira.pdf", import.meta.url));
+  await access(new URL("../public/deliverables/Advisor_Notes_Objetivo_Vida_Nanci_Moreira.pdf", import.meta.url));
 });

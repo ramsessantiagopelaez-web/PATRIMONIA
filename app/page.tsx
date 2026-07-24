@@ -99,10 +99,15 @@ export default function Home() {
   const supportedSegubeca = goal === 30000 || goal === 50000;
   const exactImaginaTemplate = !fileName && product === "imagina" && client === "Patricia Ayala Méndez" && goal === 113498;
   const exactSegubecaTemplate = !fileName && product === "segubeca" && client === "Rafael Tiempo Jiménez" && supportedSegubeca;
-  const reportUrl = exactImaginaTemplate
+  const exactObjetivoVidaTemplate = product === "objetivoVida" && client === "Nanci Moreira Ramos" && goal === 100000 && premium === 5880;
+  const reportUrl = exactObjetivoVidaTemplate
+    ? "/deliverables/Patrimonia_Report_Objetivo_Vida_Nanci_Moreira.pdf"
+    : exactImaginaTemplate
     ? "/deliverables/Patrimonia_Report_Imagina_Ser.pdf"
     : exactSegubecaTemplate ? `/deliverables/Patrimonia_Report_Segubeca_${goal}_UDI.pdf` : "";
-  const advisorUrl = exactImaginaTemplate
+  const advisorUrl = exactObjetivoVidaTemplate
+    ? "/deliverables/Advisor_Notes_Objetivo_Vida_Nanci_Moreira.pdf"
+    : exactImaginaTemplate
     ? "/deliverables/Advisor_Notes_Imagina_Ser.pdf"
     : exactSegubecaTemplate ? `/deliverables/Advisor_Notes_Segubeca_${goal}_UDI.pdf` : "";
 
