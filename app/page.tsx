@@ -100,12 +100,17 @@ export default function Home() {
   const exactImaginaTemplate = !fileName && product === "imagina" && client === "Patricia Ayala Méndez" && goal === 113498;
   const exactSegubecaTemplate = !fileName && product === "segubeca" && client === "Rafael Tiempo Jiménez" && supportedSegubeca;
   const exactObjetivoVidaTemplate = product === "objetivoVida" && client === "Nanci Moreira Ramos" && goal === 100000 && premium === 5880;
-  const reportUrl = exactObjetivoVidaTemplate
+  const exactOrviNanciTemplate = product === "orvi" && client === "Nanci Moreira Ramos" && goal === 60000 && Math.abs(premium - 4160.29) < 0.01;
+  const reportUrl = exactOrviNanciTemplate
+    ? "/deliverables/Patrimonia_Report_ORVI_Nanci_Moreira.pdf"
+    : exactObjetivoVidaTemplate
     ? "/deliverables/Patrimonia_Report_Objetivo_Vida_Nanci_Moreira.pdf"
     : exactImaginaTemplate
     ? "/deliverables/Patrimonia_Report_Imagina_Ser.pdf"
     : exactSegubecaTemplate ? `/deliverables/Patrimonia_Report_Segubeca_${goal}_UDI.pdf` : "";
-  const advisorUrl = exactObjetivoVidaTemplate
+  const advisorUrl = exactOrviNanciTemplate
+    ? "/deliverables/Advisor_Notes_ORVI_Nanci_Moreira.pdf"
+    : exactObjetivoVidaTemplate
     ? "/deliverables/Advisor_Notes_Objetivo_Vida_Nanci_Moreira.pdf"
     : exactImaginaTemplate
     ? "/deliverables/Advisor_Notes_Imagina_Ser.pdf"
