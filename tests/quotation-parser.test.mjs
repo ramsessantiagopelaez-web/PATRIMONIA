@@ -4,6 +4,11 @@ import { parseQuotationText } from "../lib/quotationParser.ts";
 
 const cases = [
   {
+    name: "Dotal 10 UDIS for Mario Roldan",
+    text: "DOTAL 10 UDIS ESTUDIO DE VIDA INDIVIDUAL UDI Datos generales Titular Mario Roldan 18/05/1969 57 Masculino No Coberturas Plazo de Cobertura Suma Asegurada Prima Anualizada DOTAL 10 UDIS (DOTAL 10 UDIS) 10 años 311,262 31,910.38 Beneficio por Muerte Accidental (BMA) 10 años 311,262 373.51 Prima Total Anual 32,283.89",
+    expected: { family: "other", planName: "DOTAL 10 UDIS", client: "Mario Roldan", age: 57, term: 10, goal: 311262, premium: 32283.89, currency: "UDI" },
+  },
+  {
     name: "Imagina Ser 70 con descuento",
     text: "Desglose del Seguro GEOVANNI CELSO PEREZ LAZCANO Fecha de nacimiento: Género: Fumador: Edad:18/05/1969 57 Masculino No Mario Roldan Asegurado: Datos del cliente Opción de liquidación: Pago único Moneda: UDI Prima anual Suma asegurada Plazo de cobertura Cobertura Coberturas IMAGINA SER 70 (CON DESCUENTO) 13 años 227,463 17,453.24 BAM UI 1 REN Amparado 0.00 BIT 65 8 años Amparado 1,954.76 BMA 70 13 años 227,463 272.96 BAIT 65 8 años 227,463 4,892.73 Prima Total Anual con descuento 24,574",
     expected: { family: "imagina", planName: "IMAGINA SER 70 (CON DESCUENTO)", client: "Mario Roldan", age: 57, term: 13, goal: 227463, premium: 24574, currency: "UDI" },

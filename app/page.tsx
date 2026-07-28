@@ -102,7 +102,10 @@ export default function Home() {
   const exactObjetivoVidaTemplate = product === "objetivoVida" && client === "Nanci Moreira Ramos" && goal === 100000 && premium === 5880;
   const exactOrviNanciTemplate = product === "orvi" && client === "Nanci Moreira Ramos" && goal === 60000 && Math.abs(premium - 4160.29) < 0.01;
   const exactImaginaMarioTemplate = product === "imagina" && client === "Mario Roldan" && goal === 227463 && premium === 24574;
-  const reportUrl = exactImaginaMarioTemplate
+  const exactDotalMarioTemplate = product === "other" && /DOTAL 10 UDIS/i.test(planName) && client === "Mario Roldan" && goal === 311262 && Math.abs(premium - 32283.89) < 0.01;
+  const reportUrl = exactDotalMarioTemplate
+    ? "/deliverables/Patrimonia_Report_Dotal_10_UDIS_Mario_Roldan.pdf"
+    : exactImaginaMarioTemplate
     ? "/deliverables/Patrimonia_Report_Imagina_Ser_70_Mario_Roldan.pdf"
     : exactOrviNanciTemplate
     ? "/deliverables/Patrimonia_Report_ORVI_Nanci_Moreira.pdf"
@@ -111,7 +114,9 @@ export default function Home() {
     : exactImaginaTemplate
     ? "/deliverables/Patrimonia_Report_Imagina_Ser.pdf"
     : exactSegubecaTemplate ? `/deliverables/Patrimonia_Report_Segubeca_${goal}_UDI.pdf` : "";
-  const advisorUrl = exactImaginaMarioTemplate
+  const advisorUrl = exactDotalMarioTemplate
+    ? "/deliverables/Advisor_Notes_Dotal_10_UDIS_Mario_Roldan.pdf"
+    : exactImaginaMarioTemplate
     ? "/deliverables/Advisor_Notes_Imagina_Ser_70_Mario_Roldan.pdf"
     : exactOrviNanciTemplate
     ? "/deliverables/Advisor_Notes_ORVI_Nanci_Moreira.pdf"
