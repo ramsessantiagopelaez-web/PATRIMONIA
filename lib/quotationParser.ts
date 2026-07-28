@@ -75,10 +75,11 @@ export function parseQuotationText(rawText: string): ParsedQuotation {
     : undefined;
   const parentheticalBase = text.match(/(?:Cobertura Asegurada|Prima anual)\s+.+?\s+\([^)]+\)\s+(\d+)\s+años\s+([\d,]+)\s+[\d,.]+/i);
   const orviPagosBase = text.match(/ORVI\s*99\s*10\s*PAGOS\s*\([^)]+\)\s+(\d+)\s*años\s+([\d,]+)\s+[\d,.]+/i);
+  const orviBase = text.match(/ORVI\s*99\s+UDIS\s*\(ORVI\s*99\s+UDIS\)\s+(\d+)\s+años\s+([\d,]+)\s+[\d,.]+/i);
   const imaginaBase = text.match(/IMAGINA\s+SER\s+(?:65|70)(?:\s+PAGOS)?(?:\s+LIMITADOS\s+\d+)?(?:\s+\(CON\s+DESCUENTO\))?\s+(\d+)\s+años\s+([\d,]+)\s+[\d,.]+/i);
   const dotalBase = text.match(/DOTAL\s+10\s+UDIS\s*\(DOTAL\s+10\s+UDIS\)\s+(\d+)\s+años\s+([\d,]+)\s+[\d,.]+/i);
-  const goal = amount(medicalGoal || objectiveGoal || parentheticalBase?.[2] || orviPagosBase?.[2] || imaginaBase?.[2] || dotalBase?.[2]);
-  const coverageTerm = Number(parentheticalBase?.[1] || orviPagosBase?.[1] || imaginaBase?.[1] || dotalBase?.[1] || 0);
+  const goal = amount(medicalGoal || objectiveGoal || parentheticalBase?.[2] || orviPagosBase?.[2] || orviBase?.[2] || imaginaBase?.[2] || dotalBase?.[2]);
+  const coverageTerm = Number(parentheticalBase?.[1] || orviPagosBase?.[1] || orviBase?.[1] || imaginaBase?.[1] || dotalBase?.[1] || 0);
   const objectiveTerm = Number(text.match(/Periodo de pago de primas:\s*(\d+)\s*años/i)?.[1]
     || text.match(/OBJETIVO\s+VIDA\s+OBJETIVO\s+VIDA\s+[\d,.]+\s+[\d,.]+\s*(\d+)\s*años/i)?.[1]
     || 0);

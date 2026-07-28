@@ -101,10 +101,13 @@ export default function Home() {
   const exactSegubecaTemplate = !fileName && product === "segubeca" && client === "Rafael Tiempo Jiménez" && supportedSegubeca;
   const exactObjetivoVidaTemplate = product === "objetivoVida" && client === "Nanci Moreira Ramos" && goal === 100000 && premium === 5880;
   const exactOrviNanciTemplate = product === "orvi" && client === "Nanci Moreira Ramos" && goal === 60000 && Math.abs(premium - 4160.29) < 0.01;
+  const exactOrviMatildeTemplate = product === "orvi" && client === "Matilde Torres" && goal === 226000 && Math.abs(premium - 7571.57) < 0.01;
   const exactImaginaMarioTemplate = product === "imagina" && client === "Mario Roldan" && goal === 227463 && premium === 24574;
   const exactImaginaAnaTemplate = product === "imagina" && client === "Ana Belen Venegas" && goal === 115000 && premium === 8438;
   const exactDotalMarioTemplate = product === "other" && /DOTAL 10 UDIS/i.test(planName) && client === "Mario Roldan" && goal === 311262 && Math.abs(premium - 32283.89) < 0.01;
-  const reportUrl = exactImaginaAnaTemplate
+  const reportUrl = exactOrviMatildeTemplate
+    ? "/deliverables/Patrimonia_Report_ORVI_99_Matilde_Torres.pdf"
+    : exactImaginaAnaTemplate
     ? "/deliverables/Patrimonia_Report_Imagina_Ser_65_Ana_Belen_Venegas.pdf"
     : exactDotalMarioTemplate
     ? "/deliverables/Patrimonia_Report_Dotal_10_UDIS_Mario_Roldan.pdf"
@@ -117,7 +120,9 @@ export default function Home() {
     : exactImaginaTemplate
     ? "/deliverables/Patrimonia_Report_Imagina_Ser.pdf"
     : exactSegubecaTemplate ? `/deliverables/Patrimonia_Report_Segubeca_${goal}_UDI.pdf` : "";
-  const advisorUrl = exactImaginaAnaTemplate
+  const advisorUrl = exactOrviMatildeTemplate
+    ? "/deliverables/Advisor_Notes_ORVI_99_Matilde_Torres.pdf"
+    : exactImaginaAnaTemplate
     ? "/deliverables/Advisor_Notes_Imagina_Ser_65_Ana_Belen_Venegas.pdf"
     : exactDotalMarioTemplate
     ? "/deliverables/Advisor_Notes_Dotal_10_UDIS_Mario_Roldan.pdf"
