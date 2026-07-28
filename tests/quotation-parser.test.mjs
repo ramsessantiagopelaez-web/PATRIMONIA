@@ -4,6 +4,11 @@ import { parseQuotationText } from "../lib/quotationParser.ts";
 
 const cases = [
   {
+    name: "Imagina Ser 70 PPR proposal for Mario Roldan",
+    text: "Desglose del Seguro Datos del cliente Asegurado: Mario Roldan Fecha de nacimiento: 18/05/1969 Edad: 57 Género: Masculino Fumador: No Opción de liquidación: Pago único Moneda: UDI Coberturas Cobertura Plazo de cobertura Suma asegurada Prima anual IMAGINA SER 70 13 años 201,000 15,422.73 BAM UI 1 REN Amparado 0.00 BIT 65 8 años Amparado 1,727.35 BMA 70 13 años 201,000 241.20 BAIT 65 8 años 201,000 4,323.51 Prima Total Anual 21,715",
+    expected: { family: "imagina", planName: "IMAGINA SER 70", client: "Mario Roldan", age: 57, term: 13, goal: 201000, premium: 21715, currency: "UDI" },
+  },
+  {
     name: "Imagina Ser 70 for Joel Diaz",
     text: "Desglose del Seguro Datos del cliente Asegurado: Joel Diaz Fecha de nacimiento: 27/08/1968 Edad: 57 Género: Masculino Fumador: No Opción de liquidación: Pago único Moneda: UDI Coberturas Cobertura Plazo de cobertura Suma asegurada Prima anual IMAGINA SER 70 13 años 150,000 11,509.50 BAM UI 1 REN Amparado 0.00 BIT 65 8 años Amparado 1,289.06 BMA 70 13 años 150,000 180.00 BAIT 65 8 años 150,000 3,226.50 Prima Total Anual 16,205",
     expected: { family: "imagina", planName: "IMAGINA SER 70", client: "Joel Diaz", age: 57, term: 13, goal: 150000, premium: 16205, currency: "UDI" },
