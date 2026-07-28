@@ -4,6 +4,11 @@ import { parseQuotationText } from "../lib/quotationParser.ts";
 
 const cases = [
   {
+    name: "Imagina Ser 65 Pagos Limitados 10 for Ana Belen",
+    text: "Desglose del Seguro Datos del cliente Asegurado: Ana Belen Venegas Fecha de nacimiento: 22/04/1988 Edad: 38 Género: Femenino Fumador: No Opción de liquidación: Pago único Moneda: UDI Coberturas Cobertura Plazo de cobertura Suma asegurada Prima anual IMAGINA SER 65 PAGOS LIMITADOS 10 27 años 115,000 7,491.10 BAM UI 1 REN Amparado 0.00 AV UI 1 REN Amparado 0.00 BIT 65 10 años Amparado 109.80 BMA 65 27 años 115,000 298.08 BAIT 65 27 años 115,000 539.03 Prima Total Anual 8,438",
+    expected: { family: "imagina", planName: "IMAGINA SER 65 PAGOS LIMITADOS 10", client: "Ana Belen Venegas", age: 38, term: 27, goal: 115000, premium: 8438, currency: "UDI" },
+  },
+  {
     name: "Dotal 10 UDIS for Mario Roldan",
     text: "DOTAL 10 UDIS ESTUDIO DE VIDA INDIVIDUAL UDI Datos generales Titular Mario Roldan 18/05/1969 57 Masculino No Coberturas Plazo de Cobertura Suma Asegurada Prima Anualizada DOTAL 10 UDIS (DOTAL 10 UDIS) 10 años 311,262 31,910.38 Beneficio por Muerte Accidental (BMA) 10 años 311,262 373.51 Prima Total Anual 32,283.89",
     expected: { family: "other", planName: "DOTAL 10 UDIS", client: "Mario Roldan", age: 57, term: 10, goal: 311262, premium: 32283.89, currency: "UDI" },
