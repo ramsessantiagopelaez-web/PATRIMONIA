@@ -125,6 +125,9 @@ export default function Home() {
     : exactImaginaTemplate
     ? "/deliverables/Advisor_Notes_Imagina_Ser.pdf"
     : exactSegubecaTemplate ? `/deliverables/Advisor_Notes_Segubeca_${goal}_UDI.pdf` : "";
+  const combinedMarioUrl = exactImaginaMarioTemplate || exactDotalMarioTemplate
+    ? "/deliverables/Propuesta_Patrimonial_Integral_Mario_Roldan.pdf"
+    : "";
 
   async function readQuotation(file?: File) {
     if (!file) return;
@@ -303,6 +306,7 @@ export default function Home() {
           {ready && reportUrl ? <div className="deliverables">
             <a className="download" href={reportUrl} download>Descargar Patrimonia Report</a>
             <a className="download advisor" href={advisorUrl} download>Descargar Advisor Notes</a>
+            {combinedMarioUrl && <a className="download" href={combinedMarioUrl} download>Propuesta integral: ambos planes</a>}
           </div> : ready ? <div className="deliverables"><button className="download" onClick={() => generatePdf("report")}>Descargar Patrimonia Report</button><button className="download advisor" onClick={() => generatePdf("advisor")}>Descargar Advisor Notes</button></div> : <div className="pending">Completa la validación para habilitar los dos entregables</div>}
         </aside>
       </section>
