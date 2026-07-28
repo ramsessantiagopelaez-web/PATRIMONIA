@@ -104,8 +104,11 @@ export default function Home() {
   const exactOrviMatildeTemplate = product === "orvi" && client === "Matilde Torres" && goal === 226000 && Math.abs(premium - 7571.57) < 0.01;
   const exactImaginaMarioTemplate = product === "imagina" && client === "Mario Roldan" && goal === 227463 && premium === 24574;
   const exactImaginaAnaTemplate = product === "imagina" && client === "Ana Belen Venegas" && goal === 115000 && premium === 8438;
+  const exactImaginaJoelTemplate = product === "imagina" && client === "Joel Diaz" && goal === 150000 && premium === 16205;
   const exactDotalMarioTemplate = product === "other" && /DOTAL 10 UDIS/i.test(planName) && client === "Mario Roldan" && goal === 311262 && Math.abs(premium - 32283.89) < 0.01;
-  const reportUrl = exactOrviMatildeTemplate
+  const reportUrl = exactImaginaJoelTemplate
+    ? "/deliverables/Patrimonia_Report_Imagina_Ser_70_Joel_Diaz.pdf"
+    : exactOrviMatildeTemplate
     ? "/deliverables/Patrimonia_Report_ORVI_99_Matilde_Torres.pdf"
     : exactImaginaAnaTemplate
     ? "/deliverables/Patrimonia_Report_Imagina_Ser_65_Ana_Belen_Venegas.pdf"
@@ -120,7 +123,9 @@ export default function Home() {
     : exactImaginaTemplate
     ? "/deliverables/Patrimonia_Report_Imagina_Ser.pdf"
     : exactSegubecaTemplate ? `/deliverables/Patrimonia_Report_Segubeca_${goal}_UDI.pdf` : "";
-  const advisorUrl = exactOrviMatildeTemplate
+  const advisorUrl = exactImaginaJoelTemplate
+    ? "/deliverables/Advisor_Notes_Imagina_Ser_70_Joel_Diaz.pdf"
+    : exactOrviMatildeTemplate
     ? "/deliverables/Advisor_Notes_ORVI_99_Matilde_Torres.pdf"
     : exactImaginaAnaTemplate
     ? "/deliverables/Advisor_Notes_Imagina_Ser_65_Ana_Belen_Venegas.pdf"
