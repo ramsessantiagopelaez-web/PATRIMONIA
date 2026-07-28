@@ -4,6 +4,11 @@ import { parseQuotationText } from "../lib/quotationParser.ts";
 
 const cases = [
   {
+    name: "Imagina Ser 70 con descuento",
+    text: "Desglose del Seguro GEOVANNI CELSO PEREZ LAZCANO Fecha de nacimiento: Género: Fumador: Edad:18/05/1969 57 Masculino No Mario Roldan Asegurado: Datos del cliente Opción de liquidación: Pago único Moneda: UDI Prima anual Suma asegurada Plazo de cobertura Cobertura Coberturas IMAGINA SER 70 (CON DESCUENTO) 13 años 227,463 17,453.24 BAM UI 1 REN Amparado 0.00 BIT 65 8 años Amparado 1,954.76 BMA 70 13 años 227,463 272.96 BAIT 65 8 años 227,463 4,892.73 Prima Total Anual con descuento 24,574",
+    expected: { family: "imagina", planName: "IMAGINA SER 70 (CON DESCUENTO)", client: "Mario Roldan", age: 57, term: 13, goal: 227463, premium: 24574, currency: "UDI" },
+  },
+  {
     name: "ORVI 99 10 Pagos",
     text: "ESTUDIO DE VIDA INDIVIDUAL Orvi 99 10 Pagos UDI Titular Nanci Moreira Ramos 23/07/1968 58 Femenino No Coberturas Suma Asegurada Plazo de Cobertura Prima Anualizada Orvi 99 10 Pagos (Orvi 99 10 Pagos) 47 años 60,000 4,160.29 Beneficio de Asistencia Médica (BAM UI) 1 REN Amparado SIN COSTO 4,160.29Prima Total Anual",
     expected: { family: "orvi", planName: "Orvi 99 10 Pagos", client: "Nanci Moreira Ramos", age: 58, term: 10, goal: 60000, premium: 4160.29, currency: "UDI" },

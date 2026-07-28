@@ -37,13 +37,15 @@ export function parseQuotationText(rawText: string): ParsedQuotation {
   const medicalPlan = text.match(/Acabas de cotizar un plan\s*:\s*(.+?)\s+Zona\s*:/i)?.[1];
   const parentheticalPlan = text.match(/(?:Cobertura Asegurada|Prima anual)\s+(.+?)\s+\(([^)]+)\)\s+\d+\s+años/i)?.[2];
   const orviPagosPlan = text.match(/(ORVI\s*99\s*10\s*PAGOS)\s*\(\1\)\s+\d+\s*años/i)?.[1];
-  const imaginaPlan = text.match(/(IMAGINA\s+SER\s+65(?:\s+PAGOS)?(?:\s+LIMITADOS\s+\d+)?)\s+\d+\s+años/i)?.[1];
+  const imaginaPlan = text.match(/(IMAGINA\s+SER\s+(?:65|70)(?:\s+PAGOS)?(?:\s+LIMITADOS\s+\d+)?(?:\s+\(CON\s+DESCUENTO\))?)\s+\d+\s+años/i)?.[1];
   const headingPlan = text.match(/^(.+?)\s+ESTUDIO DE VIDA INDIVIDUAL/i)?.[1];
-  const planName = clean(medicalPlan || (isObjetivoVida ? "Objetivo Vida" : "") || parentheticalPlan || orviPagosPlan || imaginaPlan || headingPlan || "Plan no identificado");
+  const planName = clean(medicalPlan || (isObjetivoVida ? "Objetivo Vida" : "") || imaginaPlan || parentheticalPlan || orviPagosPlan || headingPlan || "Plan no identificado");
 
   const lifeClient = text.match(/Titular\s+(.+?)\s+(?:No\s+)?\d{2}\/\d{2}\/\d{4}\s+\d{1,3}(?:\s+\d{1,3})?\s+(?:Masculino|Femenino)/i)?.[1];
   const objectiveInsured = text.match(/Asegurado:\s*(.+?)\s+\1\s+Fecha de nacimiento:/i)?.[1];
-  const insuredClient = objectiveInsured || text.match(/Asegurado:\s*(.+?)\s+Fecha de nacimiento:/i)?.[1];
+  const reverseInsured = text.match(/(?:Masculino|Femenino)\s+(?:No|Sí|Si)\s+(.+?)\s+Asegurado:/i)?.[1]
+    || text.match(/([A-ZÁÉÍÓÚÑ][A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+(?:\s+[A-ZÁÉÍÓÚÑ][A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+){1,4})\s+Asegurado:/i)?.[1];
+  const insuredClient = objectiveInsured || text.match(/Asegurado:\s*(.+?)\s+Fecha de nacimiento:/i)?.[1] || reverseInsured;
   const medicalClient = text.match(/Titular:\s*(.+?)\s+(?:Masculino|Femenino)\s+\d{1,3}\s+(?:Normal|Preferente|Subnormal)/i)?.[1];
   const client = clean(lifeClient || insuredClient || medicalClient);
   const objectiveContractor = text.match(/Contratante:\s*(.+?)\s+Asegurado:/i)?.[1];
@@ -52,16 +54,19 @@ export function parseQuotationText(rawText: string): ParsedQuotation {
   const lifeAge = text.match(/Titular\s+.+?\s+(?:No\s+)?\d{2}\/\d{2}\/\d{4}\s+(\d{1,3})(?:\s+\d{1,3})?\s+(?:Masculino|Femenino)/i)?.[1];
   const insuredAge = text.match(/Fecha de nacimiento:\s*\d{2}\/\d{2}\/\d{4}\s+Edad:\s*(\d{1,3})/i)?.[1];
   const medicalAge = text.match(/Titular:\s*.+?\s+(?:Masculino|Femenino)\s+(\d{1,3})\s+(?:Normal|Preferente|Subnormal)/i)?.[1];
-  const objectiveAge = text.match(/Edad:\s*(\d{1,3})(?:\s*años)?/i)?.[1]
-    || text.match(/Sexo:\s*\d{2}\/\d{2}\/\d{4}\s+(\d{1,3})\s*años/i)?.[1];
+  const objectiveAge = text.match(/Edad:\s*\d{2}\/\d{2}\/\d{4}\s+(\d{1,3})/i)?.[1]
+    || text.match(/Edad:\s*(\d{1,3})(?:\s*años)?/i)?.[1]
+    || text.match(/Sexo:\s*\d{2}\/\d{2}\/\d{4}\s+(\d{1,3})\s*años/i)?.[1]
+    ;
   const age = Number(lifeAge || objectiveAge || insuredAge || medicalAge || 0);
 
   const medicalPremium = text.match(/PRIMA ANUAL\s*\$?\s*([\d,.]+)/i)?.[1];
   const lifePremium = text.match(/Prima Total Anual\s+([\d,.]+)/i)?.[1];
   const reverseLifePremium = text.match(/([\d,.]+)\s*Prima Total Anual/i)?.[1];
+  const discountedLifePremium = text.match(/Prima Total Anual con descuento\s+([\d,.]+)/i)?.[1];
   const objectivePremium = text.match(/Prima total anual:\s*\$?\s*([\d,.]+)/i)?.[1]
     || text.match(/\b1\s+\d{1,3}\s+\$?([\d,.]+)\s+\$?0\s+\$?[\d,.]+/i)?.[1];
-  const premium = amount(medicalPremium || objectivePremium || lifePremium || reverseLifePremium);
+  const premium = amount(medicalPremium || objectivePremium || discountedLifePremium || lifePremium || reverseLifePremium);
 
   const medicalGoal = text.match(/Suma Asegurada:\s*\$?\s*([\d,.]+)\s*Pesos/i)?.[1];
   const objectiveGoal = isObjetivoVida
@@ -70,7 +75,7 @@ export function parseQuotationText(rawText: string): ParsedQuotation {
     : undefined;
   const parentheticalBase = text.match(/(?:Cobertura Asegurada|Prima anual)\s+.+?\s+\([^)]+\)\s+(\d+)\s+años\s+([\d,]+)\s+[\d,.]+/i);
   const orviPagosBase = text.match(/ORVI\s*99\s*10\s*PAGOS\s*\([^)]+\)\s+(\d+)\s*años\s+([\d,]+)\s+[\d,.]+/i);
-  const imaginaBase = text.match(/IMAGINA\s+SER\s+65(?:\s+PAGOS)?(?:\s+LIMITADOS\s+\d+)?\s+(\d+)\s+años\s+([\d,]+)\s+[\d,.]+/i);
+  const imaginaBase = text.match(/IMAGINA\s+SER\s+(?:65|70)(?:\s+PAGOS)?(?:\s+LIMITADOS\s+\d+)?(?:\s+\(CON\s+DESCUENTO\))?\s+(\d+)\s+años\s+([\d,]+)\s+[\d,.]+/i);
   const goal = amount(medicalGoal || objectiveGoal || parentheticalBase?.[2] || orviPagosBase?.[2] || imaginaBase?.[2]);
   const coverageTerm = Number(parentheticalBase?.[1] || orviPagosBase?.[1] || imaginaBase?.[1] || 0);
   const objectiveTerm = Number(text.match(/Periodo de pago de primas:\s*(\d+)\s*años/i)?.[1]
