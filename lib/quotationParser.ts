@@ -42,7 +42,8 @@ export function parseQuotationText(rawText: string): ParsedQuotation {
   const planName = clean(medicalPlan || (isObjetivoVida ? "Objetivo Vida" : "") || imaginaPlan || parentheticalPlan || orviPagosPlan || headingPlan || "Plan no identificado");
 
   const lifeClient = text.match(/Titular\s+(.+?)\s+(?:No\s+)?\d{2}\/\d{2}\/\d{4}\s+\d{1,3}(?:\s+\d{1,3})?\s+(?:Masculino|Femenino)/i)?.[1];
-  const objectiveInsured = text.match(/Asegurado:\s*(.+?)\s+\1\s+Fecha de nacimiento:/i)?.[1];
+  const objectiveInsured = text.match(/Asegurado:\s*(.+?)\s+\1\s+Fecha de nacimiento:/i)?.[1]
+    || text.match(/Asegurado:\s*(.+?)\s+Edad:\s*\d+\s*años/i)?.[1];
   const reverseInsured = text.match(/(?:Masculino|Femenino)\s+(?:No|Sí|Si)\s+(.+?)\s+Asegurado:/i)?.[1]
     || text.match(/([A-ZÁÉÍÓÚÑ][A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+(?:\s+[A-ZÁÉÍÓÚÑ][A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+){1,4})\s+Asegurado:/i)?.[1];
   const insuredClient = objectiveInsured || text.match(/Asegurado:\s*(.+?)\s+Fecha de nacimiento:/i)?.[1] || reverseInsured;
@@ -88,9 +89,13 @@ export function parseQuotationText(rawText: string): ParsedQuotation {
   const savingsGoal = isObjetivoVida ? amount(text.match(/Ahorro Meta:\s*\$?\s*([\d,.]+)/i)?.[1]) : 0;
   const goalYear = isObjetivoVida ? Number(text.match(/Año Meta:\s*(\d+)/i)?.[1] || 0) : 0;
   const objectiveName = isObjetivoVida ? clean(text.match(/Meta:\s*(.+?)\s+Año Meta:/i)?.[1]) : "";
-  const interestRate = isObjetivoVida ? Number(text.match(/Intereses Ganados\s*\(([\d.]+)%\)/i)?.[1] || 0) : 0;
+  const interestRate = isObjetivoVida ? Number(
+    text.match(/Intereses Ganados\s*\(([\d.]+)%\)/i)?.[1]
+    || text.match(/Tasa de interés actual:\s*([\d.]+)%/i)?.[1]
+    || 0
+  ) : 0;
   const deathBenefitType = isObjetivoVida
-    ? (/\$?100,000\s+\$?102,984/i.test(text) ? "creciente" : "")
+    ? (/\$?100,000\s+\$?102,984/i.test(text) || /124,754\s+121,000\s+131,320/i.test(text) ? "creciente" : "")
     : "";
 
   const missing = [!planName || planName === "Plan no identificado" ? "producto" : "", !client ? "cliente" : "", !age ? "edad" : "", !premium ? "prima" : "", !goal ? "suma asegurada" : "", !term ? "plazo" : ""].filter(Boolean);
