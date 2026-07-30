@@ -113,6 +113,7 @@ export default function Home() {
   const exactObjetivoVidaMaragarito380Template = product === "objetivoVida" && client.toUpperCase() === "MARAGARITO OROPEZA" && goal === 380000 && premium === 115995;
   const exactOrviNanciTemplate = product === "orvi" && client === "Nanci Moreira Ramos" && goal === 60000 && Math.abs(premium - 4160.29) < 0.01;
   const exactOrviMatildeTemplate = product === "orvi" && client === "Matilde Torres" && goal === 226000 && Math.abs(premium - 7571.57) < 0.01;
+  const exactOrviMaragaritoTemplate = product === "orvi" && client.toUpperCase() === "MARAGARITO OROPEZA" && goal === 380000 && Math.abs(premium - 30890.02) < 0.01;
   const exactImaginaMarioTemplate = product === "imagina" && client === "Mario Roldan" && goal === 227463 && premium === 24574;
   const exactImaginaMarioPprTemplate = product === "imagina" && client === "Mario Roldan" && goal === 201000 && premium === 21715;
   const exactImaginaAnaTemplate = product === "imagina" && client === "Ana Belen Venegas" && goal === 115000 && premium === 8438;
@@ -128,6 +129,8 @@ export default function Home() {
   const exactStarDotalJoelTemplate = product === "other" && /STAR DOTAL A 10 AÑOS/i.test(planName) && client === "Joel Diaz" && goal === 95000 && Math.abs(premium - 10245.85) < 0.01;
   const reportUrl = exactOrviJoelTemplate
     ? "/deliverables/Patrimonia_Report_ORVI_99_10_UDIS_Joel_Diaz.pdf"
+    : exactOrviMaragaritoTemplate
+    ? "/deliverables/Patrimonia_Report_ORVI_99_10_UDIS_Maragarito_Oropeza.pdf"
     : exactDotalDianaTemplate
     ? "/deliverables/Patrimonia_Report_Dotal_10_UDIS_Diana_Sanchez.pdf"
     : exactImaginaDianaTemplate
@@ -167,6 +170,8 @@ export default function Home() {
     : exactSegubecaTemplate ? `/deliverables/Patrimonia_Report_Segubeca_${goal}_UDI.pdf` : "";
   const advisorUrl = exactOrviJoelTemplate
     ? "/deliverables/Advisor_Notes_ORVI_99_10_UDIS_Joel_Diaz.pdf"
+    : exactOrviMaragaritoTemplate
+    ? "/deliverables/Advisor_Notes_ORVI_99_10_UDIS_Maragarito_Oropeza.pdf"
     : exactDotalDianaTemplate
     ? "/deliverables/Advisor_Notes_Dotal_10_UDIS_Diana_Sanchez.pdf"
     : exactImaginaDianaTemplate
