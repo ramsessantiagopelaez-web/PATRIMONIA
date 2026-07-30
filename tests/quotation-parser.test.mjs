@@ -39,6 +39,11 @@ const cases = [
     expected: { family: "other", planName: "DOTAL 10 UDIS", client: "Mario Roldan", age: 57, term: 10, goal: 311262, premium: 32283.89, currency: "UDI" },
   },
   {
+    name: "Dotal 10 UDIS for Diana Sanchez",
+    text: "DOTAL 10 UDIS ESTUDIO DE VIDA INDIVIDUAL UDI Datos generales Titular DIANA SANCHEZ 23/08/1995 30 Femenino No Coberturas Plazo de Cobertura Suma Asegurada Prima Anualizada DOTAL 10 UDIS (DOTAL 10 UDIS) 10 años 112,600 11,250.99 BAM UI 1 REN Amparado SIN COSTO BAIT 60 P 10 años 65,000 48.10 AV UI 1 REN Amparado SIN COSTO BIT 60 P 10 años Amparado 51.75 BMA 10 años 112,600 135.12 Prima Total Anual 11,485.96",
+    expected: { family: "other", planName: "DOTAL 10 UDIS", client: "DIANA SANCHEZ", age: 30, term: 10, goal: 112600, premium: 11485.96, currency: "UDI" },
+  },
+  {
     name: "Star Dotal a 10 años for Joel Diaz",
     text: "Star Dotal a 10 años ESTUDIO DE VIDA INDIVIDUAL UDI Titular Joel Diaz 27/08/1968 57 Masculino No Cobertura Asegurada Star Dotal a 10 años (Star Dotal a 10 años) 10 años 95,000 10,131.85 Beneficio de Asistencia Médica (BAM UI) 1 REN Amparado SIN COSTO Beneficio por Muerte Accidental (BMA) 10 años 95,000 114.00 Prima Total Anual 10,245.85",
     expected: { family: "other", planName: "Star Dotal a 10 años", client: "Joel Diaz", age: 57, term: 10, goal: 95000, premium: 10245.85, currency: "UDI" },
