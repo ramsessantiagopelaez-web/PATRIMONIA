@@ -110,6 +110,7 @@ export default function Home() {
   const exactSegubecaTemplate = !fileName && product === "segubeca" && client === "Rafael Tiempo Jiménez" && supportedSegubeca;
   const exactObjetivoVidaTemplate = product === "objetivoVida" && client === "Nanci Moreira Ramos" && goal === 100000 && premium === 5880;
   const exactObjetivoVidaMaragaritoTemplate = product === "objetivoVida" && client.toUpperCase() === "MARAGARITO OROPEZA" && goal === 100000 && premium === 55310;
+  const exactObjetivoVidaMaragarito380Template = product === "objetivoVida" && client.toUpperCase() === "MARAGARITO OROPEZA" && goal === 380000 && premium === 115995;
   const exactOrviNanciTemplate = product === "orvi" && client === "Nanci Moreira Ramos" && goal === 60000 && Math.abs(premium - 4160.29) < 0.01;
   const exactOrviMatildeTemplate = product === "orvi" && client === "Matilde Torres" && goal === 226000 && Math.abs(premium - 7571.57) < 0.01;
   const exactImaginaMarioTemplate = product === "imagina" && client === "Mario Roldan" && goal === 227463 && premium === 24574;
@@ -159,6 +160,8 @@ export default function Home() {
     ? "/deliverables/Patrimonia_Report_Objetivo_Vida_Nanci_Moreira.pdf"
     : exactObjetivoVidaMaragaritoTemplate
     ? "/deliverables/Patrimonia_Report_Objetivo_Vida_Maragarito_Oropeza.pdf"
+    : exactObjetivoVidaMaragarito380Template
+    ? "/deliverables/Patrimonia_Report_Objetivo_Vida_Maragarito_Oropeza_380000.pdf"
     : exactImaginaTemplate
     ? "/deliverables/Patrimonia_Report_Imagina_Ser.pdf"
     : exactSegubecaTemplate ? `/deliverables/Patrimonia_Report_Segubeca_${goal}_UDI.pdf` : "";
@@ -196,6 +199,8 @@ export default function Home() {
     ? "/deliverables/Advisor_Notes_Objetivo_Vida_Nanci_Moreira.pdf"
     : exactObjetivoVidaMaragaritoTemplate
     ? "/deliverables/Advisor_Notes_Objetivo_Vida_Maragarito_Oropeza.pdf"
+    : exactObjetivoVidaMaragarito380Template
+    ? "/deliverables/Advisor_Notes_Objetivo_Vida_Maragarito_Oropeza_380000.pdf"
     : exactImaginaTemplate
     ? "/deliverables/Advisor_Notes_Imagina_Ser.pdf"
     : exactSegubecaTemplate ? `/deliverables/Advisor_Notes_Segubeca_${goal}_UDI.pdf` : "";

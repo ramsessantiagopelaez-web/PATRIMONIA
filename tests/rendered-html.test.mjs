@@ -59,4 +59,6 @@ test("renders the Patrimonia quotation workspace", async () => {
   await access(new URL("../public/deliverables/Advisor_Notes_Imagina_Ser_65_Maragarito_Oropeza.pdf", import.meta.url));
   await access(new URL("../public/deliverables/Patrimonia_Report_Objetivo_Vida_Maragarito_Oropeza.pdf", import.meta.url));
   await access(new URL("../public/deliverables/Advisor_Notes_Objetivo_Vida_Maragarito_Oropeza.pdf", import.meta.url));
+  await access(new URL("../public/deliverables/Patrimonia_Report_Objetivo_Vida_Maragarito_Oropeza_380000.pdf", import.meta.url));
+  await access(new URL("../public/deliverables/Advisor_Notes_Objetivo_Vida_Maragarito_Oropeza_380000.pdf", import.meta.url));
 });

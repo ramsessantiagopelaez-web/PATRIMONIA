@@ -4,6 +4,11 @@ import { parseQuotationText } from "../lib/quotationParser.ts";
 
 const cases = [
   {
+    name: "Objetivo Vida 380000 for Maragarito Oropeza",
+    text: "Escenarios económicos Objetivo Vida Contratante: MARAGARITO OROPEZA Asegurado: MARAGARITO OROPEZA Edad: 55 años Fumador: NO Fecha de nacimiento: 30/07/1971 Sexo: Masculino Generalidades Producto: Objetivo Vida Prima básica anual: 15,995 Forma de pago: Anual Prima adicional anual: 100,000 Suma Asegurada: 380,000 Prima total anual: 115,995 Coberturas OBJETIVO VIDA OBJETIVO VIDA 45 años 380,000 13,115 BAM UI 1 REN Amparado 0 BAIT 5 años 100,000 1,071 AV UI 1 REN Amparado 0 BIT 5 años Amparado 1,679 BMA 10 años 100,000 130 Meta: Ahorro Meta: 0 Año Meta: 0 Periodo de pago de primas: 10 años Moneda: UDI Tasa de interés actual: 3.46%",
+    expected: { family: "objetivoVida", planName: "Objetivo Vida", client: "MARAGARITO OROPEZA", contractor: "MARAGARITO OROPEZA", age: 55, term: 10, goal: 380000, premium: 115995, currency: "UDI", savingsGoal: 0, goalYear: 0, objectiveName: "Ahorro", interestRate: 3.46 },
+  },
+  {
     name: "Objetivo Vida for Maragarito Oropeza",
     text: "Escenarios económicos Objetivo Vida Contratante: MARAGARITO OROPEZA Asegurado: MARAGARITO OROPEZA Edad: 55 años Fumador: NO Fecha de nacimiento: 30/07/1971 Sexo: Masculino Generalidades Producto: Objetivo Vida Prima básica anual: 5,310 Forma de pago: Anual Prima adicional anual: 50,000 Suma Asegurada: 100,000 Prima total anual: 55,310 Coberturas OBJETIVO VIDA OBJETIVO VIDA 45 años 100,000 3,643 BAM UI 1 REN Amparado 0 BAIT 5 años 100,000 1,071 AV UI 1 REN Amparado 0 BIT 5 años Amparado 466 BMA 10 años 100,000 130 Meta: Ahorro Meta: 0 Año Meta: 0 Periodo de pago de primas: 10 años Moneda: UDI Tasa de interés actual: 3.46%",
     expected: { family: "objetivoVida", planName: "Objetivo Vida", client: "MARAGARITO OROPEZA", contractor: "MARAGARITO OROPEZA", age: 55, term: 10, goal: 100000, premium: 55310, currency: "UDI", savingsGoal: 0, goalYear: 0, objectiveName: "Ahorro", interestRate: 3.46 },
