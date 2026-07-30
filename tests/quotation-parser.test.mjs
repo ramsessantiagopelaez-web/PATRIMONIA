@@ -44,9 +44,9 @@ const cases = [
     expected: { family: "objetivoVida", planName: "Objetivo Vida", client: "Nanci Moreira Ramos", contractor: "Nanci Moreira Ramos", age: 58, term: 42, goal: 100000, premium: 5880, currency: "UDI", savingsGoal: 1000, goalYear: 10, objectiveName: "Retiro", interestRate: 3.46, deathBenefitType: "creciente" },
   },
   {
-    name: "Objetivo Vida Mario with three scenarios",
-    text: "Escenarios económicos Objetivo Vida Contratante: Mario Roldan Asegurado: Mario Roldan Edad: 57 años Fumador: NO Fecha de nacimiento: 18/05/1969 Sexo: Masculino Producto: Objetivo Vida Prima básica anual: 4,061 Forma de pago: Anual Prima adicional anual: 27,000 Suma Asegurada: 100,000 Prima total anual: 31,061 OBJETIVO VIDA OBJETIVO VIDA 43 años 100,000 4,061 Meta: Ahorro Meta: 0 Año Meta: 0 Periodo de pago de primas: 10 años Moneda: UDI Tasa de interés actual: 3.46% 4 60 31,061 124,754 121,000 131,320",
-    expected: { family: "objetivoVida", planName: "Objetivo Vida", client: "Mario Roldan", contractor: "Mario Roldan", age: 57, term: 10, goal: 100000, premium: 31061, currency: "UDI", interestRate: 3.46, deathBenefitType: "creciente" },
+    name: "ORVI 99 10 UDIS for Joel Diaz",
+    text: "ORVI 99 10 UDIS ESTUDIO DE VIDA INDIVIDUAL UDI Titular Joel Diaz 27/08/1968 57 Masculino No Coberturas Plazo de Cobertura Suma Asegurada Prima Anualizada ORVI 99 10 UDIS (ORVI 99 10 UDIS) 45 años 113,721 8,050.64 Beneficio de Asistencia Médica (BAM UI) 1 REN Amparado SIN COSTO Beneficio por Muerte Accidental (BMA) 10 años 113,721 176.27 Prima Total Anual 8,226.91",
+    expected: { family: "orvi", planName: "ORVI 99 10 UDIS", client: "Joel Diaz", age: 57, term: 10, goal: 113721, premium: 8226.91, currency: "UDI" },
   },
   {
     name: "Segubeca variable",

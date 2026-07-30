@@ -100,16 +100,16 @@ export default function Home() {
   const exactImaginaTemplate = !fileName && product === "imagina" && client === "Patricia Ayala Méndez" && goal === 113498;
   const exactSegubecaTemplate = !fileName && product === "segubeca" && client === "Rafael Tiempo Jiménez" && supportedSegubeca;
   const exactObjetivoVidaTemplate = product === "objetivoVida" && client === "Nanci Moreira Ramos" && goal === 100000 && premium === 5880;
-  const exactObjetivoVidaMarioTemplate = product === "objetivoVida" && client === "Mario Roldan" && goal === 100000 && premium === 31061;
   const exactOrviNanciTemplate = product === "orvi" && client === "Nanci Moreira Ramos" && goal === 60000 && Math.abs(premium - 4160.29) < 0.01;
   const exactOrviMatildeTemplate = product === "orvi" && client === "Matilde Torres" && goal === 226000 && Math.abs(premium - 7571.57) < 0.01;
   const exactImaginaMarioTemplate = product === "imagina" && client === "Mario Roldan" && goal === 227463 && premium === 24574;
   const exactImaginaMarioPprTemplate = product === "imagina" && client === "Mario Roldan" && goal === 201000 && premium === 21715;
   const exactImaginaAnaTemplate = product === "imagina" && client === "Ana Belen Venegas" && goal === 115000 && premium === 8438;
   const exactImaginaJoelTemplate = product === "imagina" && client === "Joel Diaz" && goal === 150000 && premium === 16205;
+  const exactOrviJoelTemplate = product === "orvi" && client === "Joel Diaz" && goal === 113721 && Math.abs(premium - 8226.91) < 0.01;
   const exactDotalMarioTemplate = product === "other" && /DOTAL 10 UDIS/i.test(planName) && client === "Mario Roldan" && goal === 311262 && Math.abs(premium - 32283.89) < 0.01;
-  const reportUrl = exactObjetivoVidaMarioTemplate
-    ? "/deliverables/Patrimonia_Report_Objetivo_Vida_Mario_Roldan.pdf"
+  const reportUrl = exactOrviJoelTemplate
+    ? "/deliverables/Patrimonia_Report_ORVI_99_10_UDIS_Joel_Diaz.pdf"
     : exactImaginaMarioPprTemplate
     ? "/deliverables/Patrimonia_Report_Imagina_Ser_70_PPR_Mario_Roldan_201000.pdf"
     : exactImaginaJoelTemplate
@@ -129,8 +129,8 @@ export default function Home() {
     : exactImaginaTemplate
     ? "/deliverables/Patrimonia_Report_Imagina_Ser.pdf"
     : exactSegubecaTemplate ? `/deliverables/Patrimonia_Report_Segubeca_${goal}_UDI.pdf` : "";
-  const advisorUrl = exactObjetivoVidaMarioTemplate
-    ? "/deliverables/Advisor_Notes_Objetivo_Vida_Mario_Roldan.pdf"
+  const advisorUrl = exactOrviJoelTemplate
+    ? "/deliverables/Advisor_Notes_ORVI_99_10_UDIS_Joel_Diaz.pdf"
     : exactImaginaMarioPprTemplate
     ? "/deliverables/Advisor_Notes_Imagina_Ser_70_PPR_Mario_Roldan_201000.pdf"
     : exactImaginaJoelTemplate
