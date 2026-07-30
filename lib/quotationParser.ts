@@ -89,7 +89,9 @@ export function parseQuotationText(rawText: string): ParsedQuotation {
   const currency: QuotationCurrency = /Moneda\s*:\s*Pesos/i.test(text) || isMedical ? "MXN" : "UDI";
   const savingsGoal = isObjetivoVida ? amount(text.match(/Ahorro Meta:\s*\$?\s*([\d,.]+)/i)?.[1]) : 0;
   const goalYear = isObjetivoVida ? Number(text.match(/Año Meta:\s*(\d+)/i)?.[1] || 0) : 0;
-  const objectiveName = isObjetivoVida ? clean(text.match(/Meta:\s*(.+?)\s+Año Meta:/i)?.[1]) : "";
+  const objectiveName = isObjetivoVida
+    ? clean(text.match(/Meta:\s*(.+?)(?:\s+Meta:\s*\$?\s*[\d,.]+|\s+Año Meta:)/i)?.[1])
+    : "";
   const interestRate = isObjetivoVida ? Number(
     text.match(/Intereses Ganados\s*\(([\d.]+)%\)/i)?.[1]
     || text.match(/Tasa de interés actual:\s*([\d.]+)%/i)?.[1]
