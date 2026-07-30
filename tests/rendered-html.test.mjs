@@ -26,6 +26,8 @@ test("renders the Patrimonia quotation workspace", async () => {
   await access(new URL("../public/deliverables/Advisor_Notes_Objetivo_Vida_Nanci_Moreira.pdf", import.meta.url));
   await access(new URL("../public/deliverables/Patrimonia_Report_ORVI_99_10_UDIS_Joel_Diaz.pdf", import.meta.url));
   await access(new URL("../public/deliverables/Advisor_Notes_ORVI_99_10_UDIS_Joel_Diaz.pdf", import.meta.url));
+  await access(new URL("../public/deliverables/Patrimonia_Report_Star_Dotal_10_Joel_Diaz.pdf", import.meta.url));
+  await access(new URL("../public/deliverables/Advisor_Notes_Star_Dotal_10_Joel_Diaz.pdf", import.meta.url));
   await access(new URL("../public/deliverables/Patrimonia_Report_ORVI_Nanci_Moreira.pdf", import.meta.url));
   await access(new URL("../public/deliverables/Advisor_Notes_ORVI_Nanci_Moreira.pdf", import.meta.url));
   await access(new URL("../public/deliverables/Patrimonia_Report_Imagina_Ser_70_Mario_Roldan.pdf", import.meta.url));
