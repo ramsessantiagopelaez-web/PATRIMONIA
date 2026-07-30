@@ -115,6 +115,7 @@ export default function Home() {
   const exactImaginaMarioPprTemplate = product === "imagina" && client === "Mario Roldan" && goal === 201000 && premium === 21715;
   const exactImaginaAnaTemplate = product === "imagina" && client === "Ana Belen Venegas" && goal === 115000 && premium === 8438;
   const exactImaginaDianaTemplate = product === "imagina" && client.toUpperCase() === "DIANA SANCHEZ" && goal === 174100 && premium === 11372;
+  const exactImaginaDiana350Template = product === "imagina" && client.toUpperCase() === "DIANA SANCHEZ" && goal === 350000 && premium === 22862;
   const exactImaginaMaIsabelTemplate = product === "imagina" && client.toUpperCase() === "MA. ISABEL BLAS ROSAS" && goal === 150000 && premium === 20441;
   const exactImaginaJoelTemplate = product === "imagina" && client === "Joel Diaz" && goal === 150000 && premium === 16205;
   const exactImaginaJoelBaseTemplate = product === "imagina" && client === "Joel Diaz" && goal === 150000 && premium === 12799;
@@ -128,6 +129,8 @@ export default function Home() {
     ? "/deliverables/Patrimonia_Report_Dotal_10_UDIS_Diana_Sanchez.pdf"
     : exactImaginaDianaTemplate
     ? "/deliverables/Patrimonia_Report_Imagina_Ser_65_Diana_Sanchez.pdf"
+    : exactImaginaDiana350Template
+    ? "/deliverables/Patrimonia_Report_Imagina_Ser_65_Diana_Sanchez_350000.pdf"
     : exactImaginaMaIsabelTemplate
     ? "/deliverables/Patrimonia_Report_Imagina_Ser_70_Ma_Isabel_Blas_Rosas.pdf"
     : exactImaginaJoelBaseTemplate
@@ -159,6 +162,8 @@ export default function Home() {
     ? "/deliverables/Advisor_Notes_Dotal_10_UDIS_Diana_Sanchez.pdf"
     : exactImaginaDianaTemplate
     ? "/deliverables/Advisor_Notes_Imagina_Ser_65_Diana_Sanchez.pdf"
+    : exactImaginaDiana350Template
+    ? "/deliverables/Advisor_Notes_Imagina_Ser_65_Diana_Sanchez_350000.pdf"
     : exactImaginaMaIsabelTemplate
     ? "/deliverables/Advisor_Notes_Imagina_Ser_70_Ma_Isabel_Blas_Rosas.pdf"
     : exactImaginaJoelBaseTemplate

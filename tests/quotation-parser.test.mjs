@@ -4,6 +4,11 @@ import { parseQuotationText } from "../lib/quotationParser.ts";
 
 const cases = [
   {
+    name: "Imagina Ser 65 Pagos Limitados 10 for Diana Sanchez 350000",
+    text: "Desglose del Seguro Datos del cliente Asegurado: DIANA SANCHEZ Fecha de nacimiento: 23/08/1995 Edad: 30 Género: Femenino Fumador: No Opción de liquidación: Pago único Moneda: UDI Coberturas Cobertura Plazo de cobertura Suma asegurada Prima anual IMAGINA SER 65 PAGOS LIMITADOS 10 35 años 350,000 19,936.00 BAM UI 1 REN Amparado 0.00 AV UI 1 REN Amparado 0.00 BIT 65 10 años Amparado 292.22 BMA 65 35 años 350,000 1,176.00 BAIT 65 35 años 350,000 1,457.75 Prima Total Anual 22,862",
+    expected: { family: "imagina", planName: "IMAGINA SER 65 PAGOS LIMITADOS 10", client: "DIANA SANCHEZ", age: 30, term: 35, goal: 350000, premium: 22862, currency: "UDI" },
+  },
+  {
     name: "Imagina Ser 70 for Ma. Isabel Blas Rosas",
     text: "Desglose del Seguro Datos del cliente Asegurado: MA. ISABEL BLAS ROSAS Fecha de nacimiento: 08/07/1967 Edad: 59 Género: Femenino Fumador: No Opción de liquidación: Pago único Moneda: UDI Coberturas Cobertura Plazo de cobertura Suma asegurada Prima anual IMAGINA SER 70 11 años 150,000 14,205.00 BAM UI 1 REN Amparado 0.00 BIT 65 6 años Amparado 1,733.01 BMA 70 11 años 150,000 180.00 BAIT 65 6 años 150,000 4,323.00 Prima Total Anual 20,441",
     expected: { family: "imagina", planName: "IMAGINA SER 70", client: "MA. ISABEL BLAS ROSAS", age: 59, term: 11, goal: 150000, premium: 20441, currency: "UDI" },
