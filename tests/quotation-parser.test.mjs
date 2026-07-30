@@ -14,6 +14,11 @@ const cases = [
     expected: { family: "imagina", planName: "IMAGINA SER 70", client: "Joel Diaz", age: 57, term: 13, goal: 150000, premium: 16205, currency: "UDI" },
   },
   {
+    name: "Imagina Ser 70 base for Joel Diaz",
+    text: "Desglose del Seguro Datos del cliente Asegurado: Joel Diaz Fecha de nacimiento: 27/08/1968 Edad: 57 Género: Masculino Fumador: No Opción de liquidación: Pago único Moneda: UDI Coberturas Cobertura Plazo de cobertura Suma asegurada Prima anual IMAGINA SER 70 13 años 150,000 11,509.50 BAM UI 1 REN Amparado 0.00 BIT 65 8 años Amparado 1,289.06 Prima Total Anual 12,799",
+    expected: { family: "imagina", planName: "IMAGINA SER 70", client: "Joel Diaz", age: 57, term: 13, goal: 150000, premium: 12799, currency: "UDI" },
+  },
+  {
     name: "ORVI 99 UDIS for Matilde Torres",
     text: "ORVI 99 UDIS ESTUDIO DE VIDA INDIVIDUAL UDI Datos generales Titular Matilde Torres No 03/03/1972 54 Femenino No Coberturas Plazo de Cobertura Suma Asegurada Prima Anualizada ORVI 99 UDIS (ORVI 99 UDIS) 47 años 226,000 5,776.88 ADAPTA (ADAPTA) 5 REN 100,000 728.14 Prima Total Anual 7,571.57",
     expected: { family: "orvi", planName: "ORVI 99 UDIS", client: "Matilde Torres", age: 54, term: 47, goal: 226000, premium: 7571.57, currency: "UDI" },
