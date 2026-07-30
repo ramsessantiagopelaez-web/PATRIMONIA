@@ -95,6 +95,15 @@ export default function Home() {
     () => goal * conversion * Math.pow(1 + inflation / 100, copy.term),
     [goal, conversion, inflation, copy.term],
   );
+  const limitedPaymentYears = Number(planName.match(/PAGOS(?:\s+LIMITADOS)?\s+(10|15|20)\b/i)?.[1] || 0);
+  const totalClientInvestment = useMemo(
+    () => limitedPaymentYears
+      ? Array.from({ length: limitedPaymentYears }, (_, year) =>
+          premium * conversion * Math.pow(1 + inflation / 100, year)
+        ).reduce((sum, value) => sum + value, 0)
+      : 0,
+    [limitedPaymentYears, premium, conversion, inflation],
+  );
   const reportId = `PTR-${copy.code}-2026-${String(goal).slice(0, 5)}`;
   const supportedSegubeca = goal === 30000 || goal === 50000;
   const exactImaginaTemplate = !fileName && product === "imagina" && client === "Patricia Ayala Méndez" && goal === 113498;
@@ -208,8 +217,15 @@ export default function Home() {
       ["Meta programada", `${objectiveName || "Meta personal"} · ${savingsGoal.toLocaleString("es-MX")} UDI en el año ${goalYear || "por confirmar"}`],
       ["Estructura", `Beneficio ${deathBenefitType || "por confirmar"}${interestRate ? ` · tasa ilustrativa ${interestRate.toFixed(2)}% no garantizada` : ""}`],
     ];
+    const limitedInvestmentLine = limitedPaymentYears ? [[
+      "Inversión total del cliente",
+      currency === "UDI"
+        ? `${(premium * limitedPaymentYears).toLocaleString("es-MX")} UDI · ${money(totalClientInvestment)} en ${limitedPaymentYears} aportaciones proyectadas`
+        : `${money(premium * limitedPaymentYears)} en ${limitedPaymentYears} aportaciones`,
+    ]] : [];
     const lines = kind === "report" ? (product === "objetivoVida" ? objectiveLines : [
       ["Prima anual", currency === "UDI" ? `${premium.toLocaleString("es-MX")} UDI · ${money(initialPremium)}` : money(premium)],
+      ...limitedInvestmentLine,
       [copy.goalLabel, currency === "UDI" ? `${goal.toLocaleString("es-MX")} UDI · ${money(initialGoal)}` : money(goal)],
       ["Valor proyectado", `${money(projectedGoal)} con inflación ilustrativa de ${inflation.toFixed(1)}%`],
       ["Lectura", copy.purpose],
