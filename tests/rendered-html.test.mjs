@@ -51,4 +51,6 @@ test("renders the Patrimonia quotation workspace", async () => {
   await access(new URL("../public/deliverables/Advisor_Notes_Imagina_Ser_70_Joel_Diaz.pdf", import.meta.url));
   await access(new URL("../public/deliverables/Patrimonia_Report_Imagina_Ser_70_PPR_Mario_Roldan_201000.pdf", import.meta.url));
   await access(new URL("../public/deliverables/Advisor_Notes_Imagina_Ser_70_PPR_Mario_Roldan_201000.pdf", import.meta.url));
+  await access(new URL("../public/deliverables/Patrimonia_Report_Imagina_Ser_70_Ma_Isabel_Blas_Rosas.pdf", import.meta.url));
+  await access(new URL("../public/deliverables/Advisor_Notes_Imagina_Ser_70_Ma_Isabel_Blas_Rosas.pdf", import.meta.url));
 });
