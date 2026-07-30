@@ -4,6 +4,11 @@ import { parseQuotationText } from "../lib/quotationParser.ts";
 
 const cases = [
   {
+    name: "Imagina Ser 65 Pagos Limitados 10 for Maragarito Oropeza",
+    text: "Desglose del Seguro Datos del cliente Asegurado: MARAGARITO OROPEZA Fecha de nacimiento: 30/07/1971 Edad: 55 Género: Masculino Fumador: No Opción de liquidación: Pago único Moneda: UDI Coberturas Cobertura Plazo de cobertura Suma asegurada Prima anual IMAGINA SER 65 PAGOS LIMITADOS 10 (CON DESCUENTO) 10 años 389,999 35,443.11 Menos descuento 0.00 Prima anual con descuento 35,443.11 BAM UI 1 REN Amparado 0.00 AV UI 1 REN Amparado 0.00 BIT 65 10 años Amparado 1,419.89 BMA 65 10 años 389,999 374.40 BAIT 65 10 años 389,999 4,149.59 Prima Total Anual con descuento 41,387",
+    expected: { family: "imagina", planName: "IMAGINA SER 65 PAGOS LIMITADOS 10 (CON DESCUENTO)", client: "MARAGARITO OROPEZA", age: 55, term: 10, goal: 389999, premium: 41387, currency: "UDI" },
+  },
+  {
     name: "Imagina Ser 65 Pagos Limitados 10 for Diana Sanchez 350000",
     text: "Desglose del Seguro Datos del cliente Asegurado: DIANA SANCHEZ Fecha de nacimiento: 23/08/1995 Edad: 30 Género: Femenino Fumador: No Opción de liquidación: Pago único Moneda: UDI Coberturas Cobertura Plazo de cobertura Suma asegurada Prima anual IMAGINA SER 65 PAGOS LIMITADOS 10 35 años 350,000 19,936.00 BAM UI 1 REN Amparado 0.00 AV UI 1 REN Amparado 0.00 BIT 65 10 años Amparado 292.22 BMA 65 35 años 350,000 1,176.00 BAIT 65 35 años 350,000 1,457.75 Prima Total Anual 22,862",
     expected: { family: "imagina", planName: "IMAGINA SER 65 PAGOS LIMITADOS 10", client: "DIANA SANCHEZ", age: 30, term: 35, goal: 350000, premium: 22862, currency: "UDI" },
