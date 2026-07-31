@@ -119,6 +119,7 @@ export default function Home() {
   const exactImaginaMario201Template = exactImaginaMarioPprTemplate && /Solucionline_20260730_17_22\.PDF/i.test(fileName);
   const exactImaginaAnaTemplate = product === "imagina" && client === "Ana Belen Venegas" && goal === 115000 && premium === 8438;
   const exactImaginaJerryTemplate = product === "imagina" && client.toUpperCase() === "JERRY OROPEZA" && goal === 779000 && premium === 56359;
+  const exactImaginaMaycolTemplate = product === "imagina" && client.toUpperCase() === "MAYCOL OROPEZA" && goal === 779999 && premium === 53115;
   const exactImaginaDianaTemplate = product === "imagina" && client.toUpperCase() === "DIANA SANCHEZ" && goal === 174100 && premium === 11372;
   const exactImaginaDiana350Template = product === "imagina" && client.toUpperCase() === "DIANA SANCHEZ" && goal === 350000 && premium === 22862;
   const exactImaginaMaragaritoTemplate = product === "imagina" && client.toUpperCase() === "MARAGARITO OROPEZA" && goal === 389999 && premium === 41387;
@@ -132,6 +133,8 @@ export default function Home() {
   const exactStarDotalJoelTemplate = product === "other" && /STAR DOTAL A 10 AÑOS/i.test(planName) && client === "Joel Diaz" && goal === 95000 && Math.abs(premium - 10245.85) < 0.01;
   const reportUrl = exactOrviJoelTemplate
     ? "/deliverables/Patrimonia_Report_ORVI_99_10_UDIS_Joel_Diaz.pdf"
+    : exactImaginaMaycolTemplate
+    ? "/deliverables/Patrimonia_Report_Imagina_Ser_65_Maycol_Oropeza.pdf"
     : exactImaginaJerryTemplate
     ? "/deliverables/Patrimonia_Report_Imagina_Ser_65_Jerry_Oropeza.pdf"
     : exactRealizaMarioTemplate
@@ -179,6 +182,8 @@ export default function Home() {
     : exactSegubecaTemplate ? `/deliverables/Patrimonia_Report_Segubeca_${goal}_UDI.pdf` : "";
   const advisorUrl = exactOrviJoelTemplate
     ? "/deliverables/Advisor_Notes_ORVI_99_10_UDIS_Joel_Diaz.pdf"
+    : exactImaginaMaycolTemplate
+    ? "/deliverables/Advisor_Notes_Imagina_Ser_65_Maycol_Oropeza.pdf"
     : exactImaginaJerryTemplate
     ? "/deliverables/Advisor_Notes_Imagina_Ser_65_Jerry_Oropeza.pdf"
     : exactRealizaMarioTemplate
