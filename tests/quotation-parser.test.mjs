@@ -59,6 +59,11 @@ const cases = [
     expected: { family: "orvi", planName: "ORVI 99 UDIS", client: "Matilde Torres", age: 54, term: 47, goal: 226000, premium: 7571.57, currency: "UDI" },
   },
   {
+    name: "Imagina Ser 65 Pagos Limitados 10 for Zuriel Oropeza",
+    text: "Desglose del Seguro Datos del cliente Asegurado: ZURIEL OROPEZA Fecha de nacimiento: 30/07/2004 Edad:22 Género: Masculino Fumador:No Opción de liquidación: Pago único Moneda:UDI Coberturas Cobertura Plazo de cobertura Suma asegurada Prima anual IMAGINA SER 65 PAGOS LIMITADOS 10 43 años 940,000 47,958.80 BAM UI 1 REN Amparado 0.00 AV UI 1 REN Amparado 0.00 BIT 65 10 años Amparado 702.98 BMA 65 43 años 940,000 3,880.32 BAIT 65 43 años 940,000 4,159.22 Prima Total Anual 56,701",
+    expected: { family: "imagina", planName: "IMAGINA SER 65 PAGOS LIMITADOS 10", client: "ZURIEL OROPEZA", age: 22, term: 43, goal: 940000, premium: 56701, currency: "UDI" },
+  },
+  {
     name: "Imagina Ser 65 Pagos Limitados 10 for Maycol Oropeza",
     text: "Desglose del Seguro Datos del cliente Asegurado: MAYCOL OROPEZA Fecha de nacimiento: 30/07/1993 Edad:33 Género: Masculino Fumador:No Opción de liquidación: Pago único Moneda:UDI Coberturas Cobertura Plazo de cobertura Suma asegurada Prima anual IMAGINA SER 65 PAGOS LIMITADOS 10 (CON DESCUENTO) 32 años 779,999 46,542.54 Menos descuento 0.00 Prima anual con descuento 46,542.54 BAM UI 1 REN Amparado 0.00 AV UI 1 REN Amparado 0.00 BIT 65 10 años Amparado 682.22 BMA 65 32 años 779,999 2,396.16 BAIT 65 32 años 779,999 3,494.40 Prima Total Anual con descuento 53,115",
     expected: { family: "imagina", planName: "IMAGINA SER 65 PAGOS LIMITADOS 10 (CON DESCUENTO)", client: "MAYCOL OROPEZA", age: 33, term: 32, goal: 779999, premium: 53115, currency: "UDI" },

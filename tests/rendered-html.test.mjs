@@ -71,4 +71,6 @@ test("renders the Patrimonia quotation workspace", async () => {
   await access(new URL("../public/deliverables/Advisor_Notes_Imagina_Ser_65_Jerry_Oropeza.pdf", import.meta.url));
   await access(new URL("../public/deliverables/Patrimonia_Report_Imagina_Ser_65_Maycol_Oropeza.pdf", import.meta.url));
   await access(new URL("../public/deliverables/Advisor_Notes_Imagina_Ser_65_Maycol_Oropeza.pdf", import.meta.url));
+  await access(new URL("../public/deliverables/Patrimonia_Report_Imagina_Ser_65_Zuriel_Oropeza.pdf", import.meta.url));
+  await access(new URL("../public/deliverables/Advisor_Notes_Imagina_Ser_65_Zuriel_Oropeza.pdf", import.meta.url));
 });
