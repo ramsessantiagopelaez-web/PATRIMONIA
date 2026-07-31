@@ -59,6 +59,11 @@ const cases = [
     expected: { family: "orvi", planName: "ORVI 99 UDIS", client: "Matilde Torres", age: 54, term: 47, goal: 226000, premium: 7571.57, currency: "UDI" },
   },
   {
+    name: "Imagina Ser 65 Pagos Limitados 10 for Jerry Oropeza",
+    text: "Desglose del Seguro Datos del cliente Asegurado: JERRY OROPEZA Fecha de nacimiento: 30/07/1989 Edad:37 Género: Masculino Fumador:No Opción de liquidación: Pago único Moneda:UDI Coberturas Cobertura Plazo de cobertura Suma asegurada Prima anual IMAGINA SER 65 PAGOS LIMITADOS 10 28 años 779,000 49,824.84 BAM UI 1 REN Amparado 0.00 AV UI 1 REN Amparado 0.00 BIT 65 10 años Amparado 730.33 BMA 65 28 años 779,000 2,093.95 BAIT 65 28 años 779,000 3,710.22 Prima Total Anual 56,359",
+    expected: { family: "imagina", planName: "IMAGINA SER 65 PAGOS LIMITADOS 10", client: "JERRY OROPEZA", age: 37, term: 28, goal: 779000, premium: 56359, currency: "UDI" },
+  },
+  {
     name: "Imagina Ser 65 Pagos Limitados 10 for Ana Belen",
     text: "Desglose del Seguro Datos del cliente Asegurado: Ana Belen Venegas Fecha de nacimiento: 22/04/1988 Edad: 38 Género: Femenino Fumador: No Opción de liquidación: Pago único Moneda: UDI Coberturas Cobertura Plazo de cobertura Suma asegurada Prima anual IMAGINA SER 65 PAGOS LIMITADOS 10 27 años 115,000 7,491.10 BAM UI 1 REN Amparado 0.00 AV UI 1 REN Amparado 0.00 BIT 65 10 años Amparado 109.80 BMA 65 27 años 115,000 298.08 BAIT 65 27 años 115,000 539.03 Prima Total Anual 8,438",
     expected: { family: "imagina", planName: "IMAGINA SER 65 PAGOS LIMITADOS 10", client: "Ana Belen Venegas", age: 38, term: 27, goal: 115000, premium: 8438, currency: "UDI" },
