@@ -4,6 +4,11 @@ import { parseQuotationText } from "../lib/quotationParser.ts";
 
 const cases = [
   {
+    name: "Realiza Creciente for Mario Roldan",
+    text: "DESGLOSE DEL SEGURO Información MARIO ROLDAN TITULAR Fecha de Nacimiento: 18/05/1969 Edad: 57 Sexo: MASCULINO Fumador: No Generalidades del seguro Producto: REALIZA CRECIENTE Prima Básica: 27,277 UDI Perfil: Personalizada Forma de Pago: ANUAL Prima Planeada: 6,427 UDI Suma Asegurada: 850,000 UDI Prima Total: 33,704 UDI Coberturas REALIZA CRECIENTE REALIZA CRECIENTE 84 850,000 26,257 BAM UI 1 Amparado 0 BMA 65 850,000 1,020",
+    expected: { family: "other", planName: "REALIZA CRECIENTE", client: "MARIO ROLDAN", age: 57, term: 28, goal: 850000, premium: 33704, currency: "UDI" },
+  },
+  {
     name: "ORVI 99 10 UDIS for Maragarito Oropeza",
     text: "ORVI 99 10 UDIS ESTUDIO DE VIDA INDIVIDUAL UDI Datos generales Titular MARAGARITO OROPEZA 30/07/1971 55 Masculino No Coberturas Plazo de Cobertura Suma Asegurada Prima Anualizada ORVI 99 10 UDIS (ORVI 99 10 UDIS) 47 años 380,000 24,108.52 Beneficio de Asistencia Médica (BAM UI) 1 REN Amparado SIN COSTO Beneficio de Pago de Suma Asegurada por Invalidez y Exención de pago de primas por Invalidez Total y Permanente (BITAE) 7 años 380,000 6,124.10 Apoyo en Vida (AV UI) 1 REN Amparado SIN COSTO Beneficio por Muerte Accidental (BMA) 12 años 380,000 657.40 Prima Total Anual 30,890.02",
     expected: { family: "orvi", planName: "ORVI 99 10 UDIS", client: "MARAGARITO OROPEZA", age: 55, term: 10, goal: 380000, premium: 30890.02, currency: "UDI" },

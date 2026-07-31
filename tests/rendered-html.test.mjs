@@ -65,4 +65,6 @@ test("renders the Patrimonia quotation workspace", async () => {
   await access(new URL("../public/deliverables/Advisor_Notes_ORVI_99_10_UDIS_Maragarito_Oropeza.pdf", import.meta.url));
   await access(new URL("../public/deliverables/Patrimonia_Report_Imagina_Ser_70_Mario_Roldan_201000.pdf", import.meta.url));
   await access(new URL("../public/deliverables/Advisor_Notes_Imagina_Ser_70_Mario_Roldan_201000.pdf", import.meta.url));
+  await access(new URL("../public/deliverables/Patrimonia_Report_Realiza_Creciente_Mario_Roldan.pdf", import.meta.url));
+  await access(new URL("../public/deliverables/Advisor_Notes_Realiza_Creciente_Mario_Roldan.pdf", import.meta.url));
 });
