@@ -128,12 +128,15 @@ export default function Home() {
   const exactImaginaJoelTemplate = product === "imagina" && client === "Joel Diaz" && goal === 150000 && premium === 16205;
   const exactImaginaJoelBaseTemplate = product === "imagina" && client === "Joel Diaz" && goal === 150000 && premium === 12799;
   const exactOrviJoelTemplate = product === "orvi" && client === "Joel Diaz" && goal === 113721 && Math.abs(premium - 8226.91) < 0.01;
+  const exactOrviDominicTemplate = product === "orvi" && client.toUpperCase() === "DOMINIC NIETO" && goal === 90000 && Math.abs(premium - 2091.77) < 0.01;
   const exactDotalMarioTemplate = product === "other" && /DOTAL 10 UDIS/i.test(planName) && client === "Mario Roldan" && goal === 311262 && Math.abs(premium - 32283.89) < 0.01;
   const exactRealizaMarioTemplate = product === "other" && /REALIZA CRECIENTE/i.test(planName) && client.toUpperCase() === "MARIO ROLDAN" && goal === 850000 && premium === 33704;
   const exactDotalDianaTemplate = product === "other" && /DOTAL 10 UDIS/i.test(planName) && client.toUpperCase() === "DIANA SANCHEZ" && goal === 112600 && Math.abs(premium - 11485.96) < 0.01;
   const exactStarDotalJoelTemplate = product === "other" && /STAR DOTAL A 10 AÑOS/i.test(planName) && client === "Joel Diaz" && goal === 95000 && Math.abs(premium - 10245.85) < 0.01;
   const reportUrl = exactOrviJoelTemplate
     ? "/deliverables/Patrimonia_Report_ORVI_99_10_UDIS_Joel_Diaz.pdf"
+    : exactOrviDominicTemplate
+    ? "/deliverables/Patrimonia_Report_ORVI_99_10_UDIS_Dominic_Nieto.pdf"
     : exactImaginaZurielTemplate
     ? "/deliverables/Patrimonia_Report_Imagina_Ser_65_Zuriel_Oropeza.pdf"
     : exactImaginaMaycolTemplate
@@ -185,6 +188,8 @@ export default function Home() {
     : exactSegubecaTemplate ? `/deliverables/Patrimonia_Report_Segubeca_${goal}_UDI.pdf` : "";
   const advisorUrl = exactOrviJoelTemplate
     ? "/deliverables/Advisor_Notes_ORVI_99_10_UDIS_Joel_Diaz.pdf"
+    : exactOrviDominicTemplate
+    ? "/deliverables/Advisor_Notes_ORVI_99_10_UDIS_Dominic_Nieto.pdf"
     : exactImaginaZurielTemplate
     ? "/deliverables/Advisor_Notes_Imagina_Ser_65_Zuriel_Oropeza.pdf"
     : exactImaginaMaycolTemplate

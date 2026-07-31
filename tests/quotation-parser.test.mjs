@@ -4,6 +4,11 @@ import { parseQuotationText } from "../lib/quotationParser.ts";
 
 const cases = [
   {
+    name: "ORVI 99 10 UDIS for Dominic Nieto",
+    text: "ORVI 99 10 UDIS ESTUDIO DE VIDA INDIVIDUAL UDI Datos generales Titular DOMINIC NIETO 30/07/2014 12 Masculino No Coberturas Plazo de Cobertura Suma Asegurada Prima Anualizada ORVI 99 10 UDIS (ORVI 99 10 UDIS) 88 años 90,000 2,091.77 Beneficio de Asistencia Médica (BAM UI) 1 REN Amparado SIN COSTO Apoyo en Vida (AV UI) 1 REN Amparado SIN COSTO Prima Total Anual 2,091.77",
+    expected: { family: "orvi", planName: "ORVI 99 10 UDIS", client: "DOMINIC NIETO", age: 12, term: 10, goal: 90000, premium: 2091.77, currency: "UDI" },
+  },
+  {
     name: "Realiza Creciente for Mario Roldan",
     text: "DESGLOSE DEL SEGURO Información MARIO ROLDAN TITULAR Fecha de Nacimiento: 18/05/1969 Edad: 57 Sexo: MASCULINO Fumador: No Generalidades del seguro Producto: REALIZA CRECIENTE Prima Básica: 27,277 UDI Perfil: Personalizada Forma de Pago: ANUAL Prima Planeada: 6,427 UDI Suma Asegurada: 850,000 UDI Prima Total: 33,704 UDI Coberturas REALIZA CRECIENTE REALIZA CRECIENTE 84 850,000 26,257 BAM UI 1 Amparado 0 BMA 65 850,000 1,020",
     expected: { family: "other", planName: "REALIZA CRECIENTE", client: "MARIO ROLDAN", age: 57, term: 28, goal: 850000, premium: 33704, currency: "UDI" },
